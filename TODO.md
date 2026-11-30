@@ -4,9 +4,9 @@ Deferred work. Nothing here is in progress; pick items up when there is a reason
 
 ## Open
 
-- [ ] **Verify vc12 on device.** Built (bundle+apk exit 0, aapt2 versionCode=12) but NOT verified on the Pixel 6: wireless debugging was disabled on request and the adb pairing was dropped, so `adb connect` to 192.168.0.16:42961 fails even though mDNS still advertises it. Needs a fresh "Pair device with pairing code" from the phone. Three things to check once paired: (1) a long Stage Mode title shrinks instead of ellipsising, (2) album-art visualizer colours on a dark/monochrome cover are no longer green, (3) the Custom accent shows two hue sliders plus numeric fields and the UI follows them.
+- [x] **Verify vc12 on device.** Verified on the Pixel 6 (2026-11-30) after re-pairing on port 46111: (1) Stage Mode auto-sizes long titles — "Skeptik (feat. Blaze Ya Dead Homie, Jamie Madrox & Intrinzik) - Cemetery Home [prod. Intrinzik & Stir Crazy]" and "Intrinzik (feat. Joe Black, THC the Oddity & Skeptik) - Straight to Hell [prod. Stir Crazy & Intrinzik]" both wrap onto two lines at full size with no ellipsis; (2) with "Colors from album art" on, the Underground Hustlin 70 green cover produces green bars and a green NOW PLAYING dot, matching the art instead of the previous hue shift; (3) the Custom accent shows Primary hue and Secondary hue sliders with numeric fields (190 / 315) and the whole UI follows them live.
 
-## Done in versionCode 12 (built, not yet verified on device)
+## Done in versionCode 12 (verified on the Pixel 6)
 
 - [x] **Stage Mode long names shrink to fit.** `ui/components/AutoSizeText.kt` holds the style size until overflow, then steps down 1sp to a floor (title 16sp, artist 11sp, album 10sp).
 - [x] **Album-art colours no longer hue-shift to green.** `ArtPalette.kt` picked the second accent from zero-weight buckets, so `maxByOrNull` returned the lowest-index empty bucket (~105°, green). Now only weighted buckets qualify, with a deterministic +120° fallback.
