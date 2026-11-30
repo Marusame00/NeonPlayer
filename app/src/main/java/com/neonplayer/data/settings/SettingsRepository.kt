@@ -43,6 +43,8 @@ class SettingsRepository(
             val next = transform(prefs.toSettings())
             prefs[Keys.GLASS_ICONS] = next.glassIcons
             prefs[Keys.ACCENT] = next.accent
+            prefs[Keys.CUSTOM_HUE_PRIMARY] = next.customHuePrimary
+            prefs[Keys.CUSTOM_HUE_SECONDARY] = next.customHueSecondary
             prefs[Keys.BACKDROP_ID] = next.backdropId
             prefs[Keys.BACKDROP_DIM] = next.backdropDim
             prefs[Keys.BACKDROP_VIGNETTE] = next.backdropVignette
@@ -101,6 +103,8 @@ class SettingsRepository(
         return AppSettings(
             glassIcons = this[Keys.GLASS_ICONS] ?: defaults.glassIcons,
             accent = this[Keys.ACCENT] ?: defaults.accent,
+            customHuePrimary = this[Keys.CUSTOM_HUE_PRIMARY] ?: defaults.customHuePrimary,
+            customHueSecondary = this[Keys.CUSTOM_HUE_SECONDARY] ?: defaults.customHueSecondary,
             backdropId = this[Keys.BACKDROP_ID] ?: defaults.backdropId,
             backdropDim = this[Keys.BACKDROP_DIM] ?: defaults.backdropDim,
             backdropVignette = this[Keys.BACKDROP_VIGNETTE] ?: defaults.backdropVignette,
@@ -175,6 +179,8 @@ class SettingsRepository(
     private object Keys {
         val GLASS_ICONS = booleanPreferencesKey("glass_icons")
         val ACCENT = stringPreferencesKey("accent")
+        val CUSTOM_HUE_PRIMARY = intPreferencesKey("custom_hue_primary")
+        val CUSTOM_HUE_SECONDARY = intPreferencesKey("custom_hue_secondary")
         val BACKDROP_ID = stringPreferencesKey("backdrop_id")
         val BACKDROP_DIM = floatPreferencesKey("backdrop_dim")
         val BACKDROP_VIGNETTE = booleanPreferencesKey("backdrop_vignette")

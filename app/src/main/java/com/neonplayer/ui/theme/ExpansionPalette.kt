@@ -16,9 +16,14 @@ val LocalThemeExpansions = staticCompositionLocalOf { emptyList<ThemeExpansion>(
  * can never shadow Cyan or Magenta; an unknown or uninstalled id falls back to Cyan rather
  * than leaving the UI on a palette that no longer exists.
  */
-fun paletteFor(accentId: String, expansions: List<ThemeExpansion>): NeonPalette {
+fun paletteFor(
+    accentId: String,
+    expansions: List<ThemeExpansion>,
+    customPrimaryHue: Int = 190,
+    customSecondaryHue: Int = 315,
+): NeonPalette {
     AccentMode.entries.firstOrNull { it.name.equals(accentId, ignoreCase = true) }
-        ?.let { return paletteFor(it) }
+        ?.let { return paletteFor(it, customPrimaryHue, customSecondaryHue) }
     expansions.firstOrNull { it.accentId == accentId }?.let {
         return NeonPalette(
             primary = Color(it.primaryArgb),

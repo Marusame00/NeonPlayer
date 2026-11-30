@@ -87,6 +87,8 @@ class MainActivity : ComponentActivity() {
             NeonTheme(
                 accentId = settings.accent,
                 expansions = expansions,
+                customPrimaryHue = settings.customHuePrimary,
+                customSecondaryHue = settings.customHueSecondary,
                 glassIcons = settings.glassIcons,
                 reduceMotion = settings.reduceMotion,
             ) {

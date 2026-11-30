@@ -4,7 +4,21 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import com.neonplayer.ui.theme.NeonShapes
+import kotlin.math.roundToInt
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -175,6 +189,66 @@ private fun SettingsSection(
 }
 
 @Composable
+private fun HueRow(
+    label: String,
+    hue: Int,
+    color: Color,
+    onChange: (Int) -> Unit,
+) {
+    Column(modifier = Modifier.padding(vertical = 4.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = label,
+                style = NeonType.BodySmall,
+                color = Neon.palette.textSecondary,
+                modifier = Modifier.weight(1f),
+            )
+            HueField(value = hue, onChange = onChange)
+        }
+        NeonSlider(
+            value = hue.toFloat(),
+            onValueChange = { onChange(it.roundToInt().coerceIn(0, 360)) },
+            valueRange = 0f..360f,
+            color = color,
+            thumbRadius = 11.dp,
+            trackHeight = 8.dp,
+        )
+    }
+}
+
+@Composable
+private fun HueField(value: Int, onChange: (Int) -> Unit) {
+    var text by remember { mutableStateOf(value.toString()) }
+    LaunchedEffect(value) {
+        if (text.toIntOrNull() != value) text = value.toString()
+    }
+    BasicTextField(
+        value = text,
+        onValueChange = { raw ->
+            val digits = raw.filter { it.isDigit() }.take(3)
+            text = digits
+            digits.toIntOrNull()?.let { onChange(it.coerceIn(0, 360)) }
+        },
+        singleLine = true,
+        textStyle = NeonType.MonoBody.copy(
+            color = Neon.palette.textPrimary,
+            textAlign = TextAlign.Center,
+        ),
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+        modifier = Modifier.width(64.dp),
+        decorationBox = { inner ->
+            Box(
+                modifier = Modifier
+                    .background(Neon.palette.surfaceHigh, RoundedCornerShape(NeonShapes.SmallRadius))
+                    .border(1.dp, Neon.palette.border, RoundedCornerShape(NeonShapes.SmallRadius))
+                    .padding(vertical = 6.dp, horizontal = 8.dp),
+                contentAlignment = Alignment.Center,
+            ) { inner() }
+        },
+    )
+}
+
+@Composable
 private fun ChipRow(content: @Composable RowScope.() -> Unit) {
     Row(
         modifier = Modifier
@@ -243,6 +317,26 @@ private fun AppearanceSection(vm: MainViewModel, settings: AppSettings) {
                     onClick = { vm.updateSettings { it.copy(accent = expansion.accentId) } },
                 )
             }
+        }
+        if (settings.accent == AccentMode.CUSTOM.name) {
+            Spacer(Modifier.height(6.dp))
+            HueRow(
+                label = stringResource(R.string.settings_custom_primary),
+                hue = settings.customHuePrimary,
+                color = Neon.palette.primary,
+                onChange = { value -> vm.updateSettings { it.copy(customHuePrimary = value) } },
+            )
+            HueRow(
+                label = stringResource(R.string.settings_custom_secondary),
+                hue = settings.customHueSecondary,
+                color = Neon.palette.secondary,
+                onChange = { value -> vm.updateSettings { it.copy(customHueSecondary = value) } },
+            )
+            Text(
+                text = stringResource(R.string.settings_custom_hint),
+                style = NeonType.BodySmall,
+                color = Neon.palette.textMuted,
+            )
         }
         SettingRow(
             title = stringResource(R.string.settings_reduce_motion),

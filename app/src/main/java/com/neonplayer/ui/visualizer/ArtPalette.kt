@@ -72,7 +72,7 @@ private suspend fun computeAccents(context: Context, trackUri: String): Pair<Col
     val first = weight.indices.maxByOrNull { weight[it] } ?: return null
     if (weight[first] <= 0f) return null
     val second = weight.indices
-        .filter { hueDistance(it, first) >= 90f }
+        .filter { hueDistance(it, first) >= 90f && weight[it] > 0f }
         .maxByOrNull { weight[it] }
         ?: ((first + HUE_BUCKETS / 3) % HUE_BUCKETS)
     fun colorFor(bucket: Int): Color {

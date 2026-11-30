@@ -16,6 +16,7 @@ import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import android.graphics.Color as AndroidColor
 import com.neonplayer.R
 import com.neonplayer.domain.expansion.ThemeExpansion
 import com.neonplayer.domain.model.AccentMode
@@ -54,10 +55,26 @@ data class NeonPalette(
     val glow: Color get() = primary.copy(alpha = 0.18f)
 }
 
-fun paletteFor(accent: AccentMode): NeonPalette = when (accent) {
+fun paletteFor(
+    accent: AccentMode,
+    customPrimaryHue: Int = 190,
+    customSecondaryHue: Int = 315,
+): NeonPalette = when (accent) {
     AccentMode.CYAN -> NeonPalette(primary = NeonColors.Cyan, secondary = NeonColors.Magenta, tertiary = NeonColors.Pink)
     AccentMode.MAGENTA -> NeonPalette(primary = NeonColors.Magenta, secondary = NeonColors.Cyan, tertiary = NeonColors.Pink)
+    AccentMode.CUSTOM -> NeonPalette(
+        primary = neonHue(customPrimaryHue),
+        secondary = neonHue(customSecondaryHue),
+        tertiary = neonHue(customPrimaryHue + 40),
+    )
 }
+
+/** A fully saturated neon colour for a hue in degrees, used by the custom accent. */
+fun neonHue(hue: Int): Color = Color(
+    AndroidColor.HSVToColor(
+        floatArrayOf(((hue % 360) + 360) % 360 / 360f * 360f, 0.92f, 1f),
+    ),
+)
 
 @Immutable
 data class NeonStyle(
@@ -113,11 +130,15 @@ object Neon {
 fun NeonTheme(
     accentId: String = AccentMode.CYAN.name,
     expansions: List<ThemeExpansion> = emptyList(),
+    customPrimaryHue: Int = 190,
+    customSecondaryHue: Int = 315,
     glassIcons: Boolean = true,
     reduceMotion: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val palette = remember(accentId, expansions) { paletteFor(accentId, expansions) }
+    val palette = remember(accentId, expansions, customPrimaryHue, customSecondaryHue) {
+        paletteFor(accentId, expansions, customPrimaryHue, customSecondaryHue)
+    }
     val style = remember(glassIcons, reduceMotion) { NeonStyle(glassIcons, reduceMotion) }
     val scheme = remember(palette) {
         darkColorScheme(

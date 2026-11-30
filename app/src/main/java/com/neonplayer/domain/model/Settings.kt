@@ -2,7 +2,7 @@ package com.neonplayer.domain.model
 
 import androidx.compose.runtime.Immutable
 
-enum class AccentMode { CYAN, MAGENTA }
+enum class AccentMode { CYAN, MAGENTA, CUSTOM }
 
 enum class VisualizerStyle { BARS, MIRRORED, RADIAL, OSCILLOSCOPE, RETRO_GRID }
 
@@ -20,6 +20,8 @@ const val BACKDROP_CUSTOM_PREFIX = "custom:"
 data class AppSettings(
     val glassIcons: Boolean = true,
     val accent: String = AccentMode.CYAN.name,
+    val customHuePrimary: Int = 190,
+    val customHueSecondary: Int = 315,
     val backdropId: String = BACKDROP_STATIC,
     val backdropDim: Float = 0.45f,
     val backdropVignette: Boolean = true,

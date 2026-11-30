@@ -180,6 +180,10 @@
     <!-- Enum labels -->
     <string name="accent_cyan">Cyan-dominant</string>
     <string name="accent_magenta">Magenta-dominant</string>
+    <string name="accent_custom">Custom</string>
+    <string name="settings_custom_primary">Primary hue</string>
+    <string name="settings_custom_secondary">Secondary hue</string>
+    <string name="settings_custom_hint">0 to 360 degrees. Drag the slider or type a number.</string>
     <string name="viz_bars">Neon bars</string>
     <string name="viz_mirrored">Mirrored bars</string>
     <string name="viz_radial">Radial ring</string>

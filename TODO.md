@@ -4,7 +4,13 @@ Deferred work. Nothing here is in progress; pick items up when there is a reason
 
 ## Open
 
-Nothing outstanding.
+- [ ] **Verify vc12 on device.** Built (bundle+apk exit 0, aapt2 versionCode=12) but NOT verified on the Pixel 6: wireless debugging was disabled on request and the adb pairing was dropped, so `adb connect` to 192.168.0.16:42961 fails even though mDNS still advertises it. Needs a fresh "Pair device with pairing code" from the phone. Three things to check once paired: (1) a long Stage Mode title shrinks instead of ellipsising, (2) album-art visualizer colours on a dark/monochrome cover are no longer green, (3) the Custom accent shows two hue sliders plus numeric fields and the UI follows them.
+
+## Done in versionCode 12 (built, not yet verified on device)
+
+- [x] **Stage Mode long names shrink to fit.** `ui/components/AutoSizeText.kt` holds the style size until overflow, then steps down 1sp to a floor (title 16sp, artist 11sp, album 10sp).
+- [x] **Album-art colours no longer hue-shift to green.** `ArtPalette.kt` picked the second accent from zero-weight buckets, so `maxByOrNull` returned the lowest-index empty bucket (~105°, green). Now only weighted buckets qualify, with a deterministic +120° fallback.
+- [x] **Custom accent with hue sliders and numeric entry.** `AccentMode.CUSTOM`, `customHuePrimary` / `customHueSecondary` persisted, `paletteFor` builds the palette from them.
 
 ## Done in versionCode 11 (verified on the Pixel 6)
 

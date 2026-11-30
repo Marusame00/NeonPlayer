@@ -74,6 +74,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.neonplayer.R
 import com.neonplayer.domain.model.AppSettings
@@ -92,6 +93,7 @@ import com.neonplayer.ui.components.SectionLabel
 import com.neonplayer.ui.theme.Neon
 import com.neonplayer.ui.theme.NeonType
 import com.neonplayer.ui.visualizer.Visualizer
+import com.neonplayer.ui.components.AutoSizeText
 import com.neonplayer.ui.visualizer.rememberArtAccents
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -632,31 +634,31 @@ private fun TrackTextBlock(
         Column(
             horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
         ) {
-            Text(
+            AutoSizeText(
                 text = current?.title.orEmpty(),
                 style = NeonType.TitleXL,
                 color = palette.textPrimary,
                 maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                minFontSize = 16.sp,
                 textAlign = if (centered) TextAlign.Center else TextAlign.Start,
             )
             Spacer(Modifier.height(6.dp))
-            Text(
+            AutoSizeText(
                 text = current?.displayArtist.orEmpty(),
                 style = NeonType.TitleM,
                 color = palette.textSecondary,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                minFontSize = 11.sp,
                 textAlign = if (centered) TextAlign.Center else TextAlign.Start,
             )
             if (settings.stageShowAlbum) {
                 Spacer(Modifier.height(4.dp))
-                Text(
+                AutoSizeText(
                     text = current?.displayAlbum.orEmpty(),
                     style = NeonType.Body,
                     color = palette.textMuted,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    minFontSize = 10.sp,
                     textAlign = if (centered) TextAlign.Center else TextAlign.Start,
                 )
             }

@@ -14,6 +14,7 @@ fun AccentMode.label(context: Context): String = context.getString(
     when (this) {
         AccentMode.CYAN -> R.string.accent_cyan
         AccentMode.MAGENTA -> R.string.accent_magenta
+        AccentMode.CUSTOM -> R.string.accent_custom
     }
 )
 

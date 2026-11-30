@@ -2,24 +2,13 @@
 
 Version codes are what Google Play tracks. `versionName` stays `1.0.0` for all of these.
 
-## versionCode 11 — build 11
+## versionCode 12 — build 12
 
-Groundwork for an optional paid theme pack, with no premium content in the free app.
-
-- **`AppSettings.accent` is now a String id** rather than an `AccentMode` enum, so an add-on can contribute an accent without a settings schema change. Built-in ids are the `AccentMode` names.
-- **New `domain/expansion/ThemeExpansion.kt`**: `ThemeExpansion`, the `ExpansionSource` interface, and `PackageExpansionSource`, which discovers installed add-ons by the `com.neonplayer.expansion.` package prefix and reads their accent from manifest meta-data. No network, no licence check, no verification.
-- **New `ui/theme/ExpansionPalette.kt`**: `LocalThemeExpansions` and `paletteFor(accentId, expansions)`, which resolves built-in ids first, then installed expansions, and falls back to Cyan for an unknown or uninstalled id.
-- **`NeonTheme(accentId, expansions, …)`** provides `LocalThemeExpansions` to the tree; Settings → Theme accent appends one chip per installed expansion.
-- With no add-on installed the UI is unchanged. Verified on the Pixel 6 (2026-11-25): the accent row shows only "Cyan-dominant" and "Magenta-dominant".
-- The add-on contract and the Play declarations that must change when it ships are documented in `docs/premium-theme.md`.
+- **Stage Mode text shrinks to fit instead of being cut off.** New `ui/components/AutoSizeText.kt` keeps the style's font size until the string overflows, then steps down 1sp at a time to a floor (title 16sp, artist 11sp, album 10sp). Applied to the title, artist and album lines in `TrackTextBlock`.
+- **Fixed album-art visualizer colours picking a random hue.** `ArtPalette.kt` chose the second accent from every hue bucket 90° or more from the first, including buckets with zero weight, so `maxByOrNull` returned the lowest-index empty bucket — usually around 105°, i.e. green — regardless of the artwork. It now only considers buckets that actually carry weight, falling back to a deterministic +120° rotation when the art has a single hue.
+- **New Custom accent.** `AccentMode.CUSTOM` with two hue sliders (0–360°) and a numeric field beside each, so a value can be typed when the slider is awkward. Hues persist as `customHuePrimary` / `customHueSecondary` and feed `paletteFor`, so the whole UI, visualizer and Stage Mode follow the chosen gradient.
 
 ## versionCode 11 — build 11
-
-Theme expansion support, no on-disc DLC.
-
-- **Theme expansion seam.** `domain/expansion/ThemeExpansion.kt` defines `ThemeExpansion`, `ExpansionSource` and `PackageExpansionSource`, which discovers installed add-ons by the `com.neonplayer.expansion.` package prefix and reads their accent from manifest meta-data. `ui/theme/ExpansionPalette.kt` provides `LocalThemeExpansions` and `paletteFor(accentId, expansions)`. `AppSettings.accent` became a String id so an expansion can contribute one without a schema change. `NeonTheme(accentId, expansions, ...)` supplies the expansions to the tree.
-- With no add-on installed the UI is unchanged. Verified on the Pixel 6 (2026-11-25): the accent row shows only "Cyan-dominant" and "Magenta-dominant", with no locked or hidden content.
-- Design notes, the add-on package contract and the deferred Play Console checklist are in `docs/premium-theme.md`.
 
 ## versionCode 10 — build 10
 
