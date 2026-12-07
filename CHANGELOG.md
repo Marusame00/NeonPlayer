@@ -6,7 +6,7 @@ Version codes are what Google Play tracks. `versionName` stays `1.0.0` for all o
 
 - **Album-art colours now use the real artwork colours.** `ArtPalette.kt` no longer drops low-saturation and dark pixels or forces neon saturation. It clusters pixels in RGB (8 levels per channel), so whites, greys, blacks and teal are picked as they are. The second colour is the next most prominent cluster at least 90 RGB units away. Colours darker than 40% value are lifted to that so they stay visible on the dark UI.
 - **Colours from album art for the whole theme.** Under the Custom accent there is a new toggle that recolours the app per track (primary and secondary), crossfading over 600 ms. The hue sliders remain the fallback. New `themeArtColors` setting, string added in all 15 languages.
-- Built, not yet verified on a device.
+- Tested by the user on the Pixel 6 with their own albums.
 
 ## versionCode 12 — build 12
 
