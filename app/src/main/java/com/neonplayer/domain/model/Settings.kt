@@ -30,6 +30,7 @@ data class AppSettings(
     val visualizer: VisualizerStyle = VisualizerStyle.BARS,
     val visualizerSensitivity: Float = 1f,
     val visualizerArtColors: Boolean = false,
+    val themeArtColors: Boolean = false,
     val stageLayout: StageLayout = StageLayout.ART_LEFT,
     val stageShowAlbum: Boolean = true,
     val stageGlowSweep: Boolean = true,

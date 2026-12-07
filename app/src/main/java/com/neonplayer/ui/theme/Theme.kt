@@ -134,11 +134,17 @@ fun NeonTheme(
     customSecondaryHue: Int = 315,
     glassIcons: Boolean = true,
     reduceMotion: Boolean = false,
+    artColors: Pair<Color, Color>? = null,
     content: @Composable () -> Unit,
 ) {
-    val palette = remember(accentId, expansions, customPrimaryHue, customSecondaryHue) {
+    val basePalette = remember(accentId, expansions, customPrimaryHue, customSecondaryHue) {
         paletteFor(accentId, expansions, customPrimaryHue, customSecondaryHue)
     }
+    val palette = if (artColors == null) basePalette else basePalette.copy(
+        primary = artColors.first,
+        secondary = artColors.second,
+        tertiary = artColors.second,
+    )
     val style = remember(glassIcons, reduceMotion) { NeonStyle(glassIcons, reduceMotion) }
     val scheme = remember(palette) {
         darkColorScheme(

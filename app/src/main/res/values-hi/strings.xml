@@ -231,4 +231,6 @@
         <item quantity="other">स्लीप टाइमर: %1$d मिनट</item>
     </plurals>
     <string name="album_various_artists">विविध कलाकार</string>
+    <string name="settings_theme_art_colors">एल्बम आर्ट के रंग</string>
+    <string name="settings_theme_art_colors_sub">हर ट्रैक के अनुसार पूरा ऐप रंगता है; नीचे के रंग विकल्प के रूप में रहते हैं</string>
 </resources>

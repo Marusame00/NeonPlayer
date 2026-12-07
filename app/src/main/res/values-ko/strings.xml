@@ -231,4 +231,6 @@
         <item quantity="other">슬립 탼이머: %1$d분</item>
     </plurals>
     <string name="album_various_artists">여러 아티스트</string>
+    <string name="settings_theme_art_colors">앨범 아트 색상</string>
+    <string name="settings_theme_art_colors_sub">곡마다 앱 전체 색이 바뀝니다. 아래 색조는 대체용입니다</string>
 </resources>

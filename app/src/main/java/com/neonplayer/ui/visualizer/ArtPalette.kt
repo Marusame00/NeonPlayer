@@ -19,10 +19,11 @@ import com.neonplayer.data.art.ArtModel
 import com.neonplayer.domain.model.Track
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlin.math.abs
-import kotlin.math.min
+import kotlin.math.sqrt
 
-private const val HUE_BUCKETS = 36
+private const val LEVELS = 8
+private const val MIN_DISTANCE = 90f
+private const val MIN_VALUE = 0.4f
 private const val SAMPLE_SIZE = 48
 
 @Composable
@@ -50,42 +51,52 @@ private suspend fun computeAccents(context: Context, trackUri: String): Pair<Col
         ?: return null
     val bitmap = runCatching { result.image.toBitmap() }.getOrNull() ?: return null
     if (bitmap.width <= 0 || bitmap.height <= 0) return null
-    val weight = FloatArray(HUE_BUCKETS)
-    val satSum = FloatArray(HUE_BUCKETS)
-    val valSum = FloatArray(HUE_BUCKETS)
+    val count = IntArray(LEVELS * LEVELS * LEVELS)
+    val rSum = LongArray(count.size)
+    val gSum = LongArray(count.size)
+    val bSum = LongArray(count.size)
     val hsv = FloatArray(3)
+    val saturation = FloatArray(count.size)
     for (y in 0 until bitmap.height) {
         for (x in 0 until bitmap.width) {
             val pixel = bitmap.getPixel(x, y)
             if (AndroidColor.alpha(pixel) < 32) continue
+            val r = AndroidColor.red(pixel)
+            val g = AndroidColor.green(pixel)
+            val b = AndroidColor.blue(pixel)
+            val index = ((r * LEVELS / 256) * LEVELS + (g * LEVELS / 256)) * LEVELS + (b * LEVELS / 256)
             AndroidColor.colorToHSV(pixel, hsv)
-            val s = hsv[1]
-            val v = hsv[2]
-            if (s < 0.12f || v < 0.10f) continue
-            val bucket = ((hsv[0] / 360f) * HUE_BUCKETS).toInt().coerceIn(0, HUE_BUCKETS - 1)
-            val w = s * v
-            weight[bucket] += w
-            satSum[bucket] += s * w
-            valSum[bucket] += v * w
+            count[index]++
+            rSum[index] += r.toLong()
+            gSum[index] += g.toLong()
+            bSum[index] += b.toLong()
+            saturation[index] += hsv[1]
         }
     }
-    val first = weight.indices.maxByOrNull { weight[it] } ?: return null
-    if (weight[first] <= 0f) return null
-    val second = weight.indices
-        .filter { hueDistance(it, first) >= 90f && weight[it] > 0f }
-        .maxByOrNull { weight[it] }
-        ?: ((first + HUE_BUCKETS / 3) % HUE_BUCKETS)
-    fun colorFor(bucket: Int): Color {
-        val w = weight[bucket]
-        val s = if (w > 0f) (satSum[bucket] / w).coerceIn(0.6f, 1f) else 0.7f
-        val v = if (w > 0f) (valSum[bucket] / w).coerceIn(0.85f, 1f) else 0.9f
-        val hue = (bucket + 0.5f) / HUE_BUCKETS * 360f
-        return Color(AndroidColor.HSVToColor(floatArrayOf(hue, s, v)))
-    }
-    return colorFor(first) to colorFor(second)
+    fun weightOf(i: Int) = count[i] * (1f + saturation[i] / count[i].coerceAtLeast(1))
+    fun colorOf(i: Int) = intArrayOf(
+        (rSum[i] / count[i]).toInt(),
+        (gSum[i] / count[i]).toInt(),
+        (bSum[i] / count[i]).toInt(),
+    )
+    val used = count.indices.filter { count[it] > 0 }.sortedByDescending { weightOf(it) }
+    val first = used.firstOrNull() ?: return null
+    val firstRgb = colorOf(first)
+    val second = used.firstOrNull { distance(colorOf(it), firstRgb) >= MIN_DISTANCE }
+    val secondRgb = second?.let { colorOf(it) } ?: firstRgb
+    return legible(firstRgb) to legible(secondRgb)
 }
 
-private fun hueDistance(a: Int, b: Int): Float {
-    val d = abs(a - b)
-    return min(d, HUE_BUCKETS - d) * (360f / HUE_BUCKETS)
+private fun distance(a: IntArray, b: IntArray): Float {
+    val dr = a[0] - b[0]
+    val dg = a[1] - b[1]
+    val db = a[2] - b[2]
+    return sqrt((dr * dr + dg * dg + db * db).toFloat())
+}
+
+private fun legible(rgb: IntArray): Color {
+    val hsv = FloatArray(3)
+    AndroidColor.RGBToHSV(rgb[0], rgb[1], rgb[2], hsv)
+    if (hsv[2] < MIN_VALUE) hsv[2] = MIN_VALUE
+    return Color(AndroidColor.HSVToColor(hsv))
 }

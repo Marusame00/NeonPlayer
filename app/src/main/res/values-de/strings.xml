@@ -231,4 +231,6 @@
         <item quantity="other">Timer: %1$d Min.</item>
     </plurals>
     <string name="album_various_artists">Verschiedene Interpreten</string>
+    <string name="settings_theme_art_colors">Farben vom Albumcover</string>
+    <string name="settings_theme_art_colors_sub">Färbt die ganze App pro Titel um; die Farbtöne unten sind der Ersatz</string>
 </resources>

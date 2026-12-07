@@ -231,4 +231,6 @@
         <item quantity="other">睡眠定时器：%1$d 分钟</item>
     </plurals>
     <string name="album_various_artists">多位艺术家</string>
+    <string name="settings_theme_art_colors">专辑封面颜色</string>
+    <string name="settings_theme_art_colors_sub">按曲目为整个应用换色；下方色相作为备用</string>
 </resources>

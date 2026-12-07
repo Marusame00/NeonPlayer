@@ -243,4 +243,6 @@
         <item quantity="other">Таймер: %1$d мин</item>
     </plurals>
     <string name="album_various_artists">Разные исполнители</string>
+    <string name="settings_theme_art_colors">Цвета обложки альбома</string>
+    <string name="settings_theme_art_colors_sub">Перекрашивает всё приложение под трек; оттенки ниже запасные</string>
 </resources>

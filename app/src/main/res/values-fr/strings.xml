@@ -231,4 +231,6 @@
         <item quantity="other">Minuteur : %1$d min</item>
     </plurals>
     <string name="album_various_artists">Artistes variés</string>
+    <string name="settings_theme_art_colors">Couleurs de la pochette</string>
+    <string name="settings_theme_art_colors_sub">Recolore toute l\'appli selon le titre ; les teintes ci-dessous servent de secours</string>
 </resources>

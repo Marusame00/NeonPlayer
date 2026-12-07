@@ -267,4 +267,6 @@
     <string name="lang_ja" translatable="false">日本語</string>
     <string name="lang_ko" translatable="false">한국어</string>
     <string name="lang_id" translatable="false">Bahasa Indonesia</string>
+    <string name="settings_theme_art_colors">Colors from album art</string>
+    <string name="settings_theme_art_colors_sub">Recolors the whole app per track; hues below are the fallback</string>
 </resources>

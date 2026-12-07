@@ -332,6 +332,18 @@ private fun AppearanceSection(vm: MainViewModel, settings: AppSettings) {
                 color = Neon.palette.secondary,
                 onChange = { value -> vm.updateSettings { it.copy(customHueSecondary = value) } },
             )
+            SettingRow(
+                title = stringResource(R.string.settings_theme_art_colors),
+                subtitle = stringResource(R.string.settings_theme_art_colors_sub),
+                trailing = {
+                    NeonSwitch(
+                        checked = settings.themeArtColors,
+                        onCheckedChange = { value ->
+                            vm.updateSettings { it.copy(themeArtColors = value) }
+                        },
+                    )
+                },
+            )
             Text(
                 text = stringResource(R.string.settings_custom_hint),
                 style = NeonType.BodySmall,

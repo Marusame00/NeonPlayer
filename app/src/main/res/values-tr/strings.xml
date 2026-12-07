@@ -231,4 +231,6 @@
         <item quantity="other">Zamanlayıcı: %1$d dk</item>
     </plurals>
     <string name="album_various_artists">Çeşitli sanatçılar</string>
+    <string name="settings_theme_art_colors">Albüm kapağı renkleri</string>
+    <string name="settings_theme_art_colors_sub">Tüm uygulamayı parçaya göre yeniden renklendirir; aşağıdaki tonlar yedektir</string>
 </resources>

@@ -243,4 +243,6 @@
         <item quantity="other">Wyłącznik czasowy: %1$d min</item>
     </plurals>
     <string name="album_various_artists">Różni wykonawcy</string>
+    <string name="settings_theme_art_colors">Kolory z okładki albumu</string>
+    <string name="settings_theme_art_colors_sub">Zmienia kolory całej aplikacji dla każdego utworu; odcienie poniżej są zapasowe</string>
 </resources>

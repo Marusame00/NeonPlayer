@@ -53,6 +53,7 @@ class SettingsRepository(
             prefs[Keys.VISUALIZER] = next.visualizer.name
             prefs[Keys.VISUALIZER_SENSITIVITY] = next.visualizerSensitivity
             prefs[Keys.VISUALIZER_ART_COLORS] = next.visualizerArtColors
+            prefs[Keys.THEME_ART_COLORS] = next.themeArtColors
             prefs[Keys.STAGE_LAYOUT] = next.stageLayout.name
             prefs[Keys.STAGE_SHOW_ALBUM] = next.stageShowAlbum
             prefs[Keys.STAGE_GLOW_SWEEP] = next.stageGlowSweep
@@ -116,6 +117,7 @@ class SettingsRepository(
             visualizer = enumOf(this[Keys.VISUALIZER], defaults.visualizer),
             visualizerSensitivity = this[Keys.VISUALIZER_SENSITIVITY] ?: defaults.visualizerSensitivity,
             visualizerArtColors = this[Keys.VISUALIZER_ART_COLORS] ?: defaults.visualizerArtColors,
+            themeArtColors = this[Keys.THEME_ART_COLORS] ?: defaults.themeArtColors,
             stageLayout = enumOf(this[Keys.STAGE_LAYOUT], defaults.stageLayout),
             stageShowAlbum = this[Keys.STAGE_SHOW_ALBUM] ?: defaults.stageShowAlbum,
             stageGlowSweep = this[Keys.STAGE_GLOW_SWEEP] ?: defaults.stageGlowSweep,
@@ -189,6 +191,7 @@ class SettingsRepository(
         val VISUALIZER = stringPreferencesKey("visualizer")
         val VISUALIZER_SENSITIVITY = floatPreferencesKey("visualizer_sensitivity")
         val VISUALIZER_ART_COLORS = booleanPreferencesKey("visualizer_art_colors")
+        val THEME_ART_COLORS = booleanPreferencesKey("theme_art_colors")
         val STAGE_LAYOUT = stringPreferencesKey("stage_layout")
         val STAGE_SHOW_ALBUM = booleanPreferencesKey("stage_show_album")
         val STAGE_GLOW_SWEEP = booleanPreferencesKey("stage_glow_sweep")

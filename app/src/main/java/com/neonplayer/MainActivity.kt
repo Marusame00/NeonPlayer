@@ -2,6 +2,11 @@ package com.neonplayer
 
 import android.Manifest
 import android.content.Context
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.graphics.Color
+import com.neonplayer.domain.model.AccentMode
+import com.neonplayer.ui.visualizer.rememberArtAccents
 import androidx.compose.runtime.remember
 import com.neonplayer.domain.expansion.PackageExpansionSource
 import android.content.Intent
@@ -84,6 +89,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             val settings by viewModel.settings.collectAsState()
             val expansions = remember { PackageExpansionSource(this@MainActivity).installed() }
+            val playerState by viewModel.player.collectAsState()
+            val art = rememberArtAccents(
+                playerState.currentTrack,
+                settings.accent == AccentMode.CUSTOM.name && settings.themeArtColors,
+            )
+            val artPrimary by animateColorAsState(art?.first ?: Color(0xFF00E5FF), tween(600), label = "artPrimary")
+            val artSecondary by animateColorAsState(art?.second ?: Color(0xFFFF2BD6), tween(600), label = "artSecondary")
             NeonTheme(
                 accentId = settings.accent,
                 expansions = expansions,
@@ -91,6 +103,7 @@ class MainActivity : ComponentActivity() {
                 customSecondaryHue = settings.customHueSecondary,
                 glassIcons = settings.glassIcons,
                 reduceMotion = settings.reduceMotion,
+                artColors = if (art != null) artPrimary to artSecondary else null,
             ) {
                 NeonPlayerApp(
                     vm = viewModel,

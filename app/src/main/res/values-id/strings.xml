@@ -231,4 +231,6 @@
         <item quantity="other">Timer tidur: %1$d mnt</item>
     </plurals>
     <string name="album_various_artists">Berbagai artis</string>
+    <string name="settings_theme_art_colors">Warna dari sampul album</string>
+    <string name="settings_theme_art_colors_sub">Mewarnai ulang seluruh aplikasi per lagu; rona di bawah menjadi cadangan</string>
 </resources>

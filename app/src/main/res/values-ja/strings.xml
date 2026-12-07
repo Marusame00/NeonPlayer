@@ -231,4 +231,6 @@
         <item quantity="other">スリープタイマー：%1$d 分</item>
     </plurals>
     <string name="album_various_artists">オムニバス</string>
+    <string name="settings_theme_art_colors">アルバムアートの色</string>
+    <string name="settings_theme_art_colors_sub">曲ごとにアプリ全体の色が変わります。下の色相は代替です</string>
 </resources>
