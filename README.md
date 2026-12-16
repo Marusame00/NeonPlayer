@@ -20,7 +20,7 @@ Captured on a Pixel 6.
 
 ## Download
 
-Grab `NeonPlayer-v1.0.0-build13.apk` from the [latest release](https://github.com/Marusame00/NeonPlayer/releases/latest), open it on your phone and allow "Install unknown apps" for your browser or file manager when Android asks. Android 8.0 (API 26) or newer.
+Grab `NeonPlayer-v1.0.0-build14.apk` from the [latest release](https://github.com/Marusame00/NeonPlayer/releases/latest), open it on your phone and allow "Install unknown apps" for your browser or file manager when Android asks. Android 8.0 (API 26) or newer.
 
 [Add NeonPlayer to Obtainium](obtainium://add?url=https%3A%2F%2Fgithub.com%2FMarusame00%2FNeonPlayer) to get updates directly from GitHub. If Obtainium isn't installed, install it first, then tap the link again.
 

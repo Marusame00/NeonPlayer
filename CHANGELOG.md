@@ -2,7 +2,7 @@
 
 Version codes are what Google Play tracks. `versionName` stays `1.0.0` for all of these.
 
-## versionCode 14 — build 14 (in progress, not released)
+## versionCode 14 — build 14
 
 - **Tag editing.** Long-press a track, choose Edit tags, and change title, artist, album, album artist, track number, disc number and year. Up and down arrows save the current track and move to the neighbouring one, so a run of tracks can be tagged without reopening the dialog. A counter shows the position in the library.
 - **Forest backdrop.** A black-and-white mystical forest drawn as an alpha mask over a colour layer, so the hue shift and album-art tinting recolour the whole scene. Replaces the earlier hand-drawn vector version.
