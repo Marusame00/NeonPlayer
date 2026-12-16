@@ -6,6 +6,11 @@ Deferred work. Nothing here is in progress; pick items up when there is a reason
 
 - [x] **Verify vc12 on device.** Verified on the Pixel 6 (2026-11-30) after re-pairing on port 46111: (1) Stage Mode auto-sizes long titles — "Skeptik (feat. Blaze Ya Dead Homie, Jamie Madrox & Intrinzik) - Cemetery Home [prod. Intrinzik & Stir Crazy]" and "Intrinzik (feat. Joe Black, THC the Oddity & Skeptik) - Straight to Hell [prod. Stir Crazy & Intrinzik]" both wrap onto two lines at full size with no ellipsis; (2) with "Colors from album art" on, the Underground Hustlin 70 green cover produces green bars and a green NOW PLAYING dot, matching the art instead of the previous hue shift; (3) the Custom accent shows Primary hue and Secondary hue sliders with numeric fields (190 / 315) and the whole UI follows them live.
 
+## Done in versionCode 14 (built, not released)
+
+- [x] Tag editing with arrow navigation that saves and advances
+- [x] Forest backdrop as an alpha mask over a colour layer
+
 ## Done in versionCode 13 (tested by the user on the Pixel 6)
 
 - [x] Album-art colours handle white, black/grey and teal covers

@@ -2,6 +2,12 @@
 
 Version codes are what Google Play tracks. `versionName` stays `1.0.0` for all of these.
 
+## versionCode 14 — build 14 (in progress, not released)
+
+- **Tag editing.** Long-press a track, choose Edit tags, and change title, artist, album, album artist, track number, disc number and year. Up and down arrows save the current track and move to the neighbouring one, so a run of tracks can be tagged without reopening the dialog. A counter shows the position in the library.
+- **Forest backdrop.** A black-and-white mystical forest drawn as an alpha mask over a colour layer, so the hue shift and album-art tinting recolour the whole scene. Replaces the earlier hand-drawn vector version.
+- Built and checked on the Pixel 6.
+
 ## versionCode 13 — build 13
 
 - **Album-art colours now use the real artwork colours.** `ArtPalette.kt` no longer drops low-saturation and dark pixels or forces neon saturation. It clusters pixels in RGB (8 levels per channel), so whites, greys, blacks and teal are picked as they are. The second colour is the next most prominent cluster at least 90 RGB units away. Colours darker than 40% value are lifted to that so they stay visible on the dark UI.
