@@ -110,7 +110,6 @@
     <string name="track_info">Track info</string>
     <string name="track_remove_library">Remove from library</string>
     <string name="track_drag_reorder">Drag to reorder</string>
-    <string name="track_info_readonly">Edit tags display is read-only.</string>
     <string name="track_info_title">Title</string>
     <string name="track_info_artist">Artist</string>
     <string name="track_info_album">Album</string>
@@ -269,4 +268,17 @@
     <string name="lang_id" translatable="false">Bahasa Indonesia</string>
     <string name="settings_theme_art_colors">Colors from album art</string>
     <string name="settings_theme_art_colors_sub">Recolors the whole app per track; hues below are the fallback</string>
+    <string name="track_edit">Edit tags</string>
+    <string name="edit_previous">Previous song</string>
+    <string name="edit_next">Next song</string>
+    <string name="edit_position">%1$d of %2$d</string>
+    <string name="edit_hint">The arrows, or Done on the keyboard, save this song and move to the next one. Changes are kept in NeonPlayer; the audio file itself is not modified.</string>
+    <string name="backdrop_scene_synthwave">Synthwave (live)</string>
+    <string name="backdrop_scene_forest">Mystic forest (live)</string>
+    <string name="backdrop_badge_live">LIVE</string>
+    <string name="backdrop_tint_title">Live scene colours</string>
+    <string name="backdrop_tint_off">Original</string>
+    <string name="backdrop_tint_art">Album art</string>
+    <string name="backdrop_tint_hue">Hue shift</string>
+    <string name="backdrop_hue_value">Hue: %1$d°</string>
 </resources>

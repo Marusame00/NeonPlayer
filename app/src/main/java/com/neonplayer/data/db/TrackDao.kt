@@ -85,6 +85,23 @@ interface TrackDao {
     @Query("UPDATE tracks SET manualOrder = :order WHERE id = :id")
     suspend fun updateManualOrder(id: Long, order: Int)
 
+    @Query(
+        "UPDATE tracks SET title = :title, artist = :artist, album = :album, albumArtist = :albumArtist, " +
+            "trackNumber = :trackNumber, discNumber = :discNumber, year = :year, titleSort = :titleSort, edited = 1 " +
+            "WHERE id = :id",
+    )
+    suspend fun updateMetadata(
+        id: Long,
+        title: String,
+        artist: String,
+        album: String,
+        albumArtist: String,
+        trackNumber: Int,
+        discNumber: Int,
+        year: Int,
+        titleSort: String,
+    )
+
     @Query("UPDATE tracks SET missing = 1 WHERE id = :id")
     suspend fun markMissing(id: Long)
 }

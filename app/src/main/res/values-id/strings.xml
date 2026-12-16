@@ -100,7 +100,6 @@
     <string name="track_info">Info trek</string>
     <string name="track_remove_library">Hapus dari pustaka</string>
     <string name="track_drag_reorder">Seret untuk mengurutkan</string>
-    <string name="track_info_readonly">Penyuntingan tag hanya-baca.</string>
     <string name="track_info_title">Judul</string>
     <string name="track_info_artist">Artis</string>
     <string name="track_info_album">Album</string>
@@ -233,4 +232,17 @@
     <string name="album_various_artists">Berbagai artis</string>
     <string name="settings_theme_art_colors">Warna dari sampul album</string>
     <string name="settings_theme_art_colors_sub">Mewarnai ulang seluruh aplikasi per lagu; rona di bawah menjadi cadangan</string>
+    <string name="track_edit">Edit tag</string>
+    <string name="edit_previous">Lagu sebelumnya</string>
+    <string name="edit_next">Lagu berikutnya</string>
+    <string name="edit_position">%1$d dari %2$d</string>
+    <string name="edit_hint">Panah, atau Selesai di keyboard, menyimpan lagu ini lalu pindah ke lagu berikutnya. Perubahan disimpan di NeonPlayer; file audio tidak diubah.</string>
+    <string name="backdrop_scene_synthwave">Synthwave (live)</string>
+    <string name="backdrop_scene_forest">Hutan mistis (live)</string>
+    <string name="backdrop_badge_live">LIVE</string>
+    <string name="backdrop_tint_title">Warna adegan live</string>
+    <string name="backdrop_tint_off">Asli</string>
+    <string name="backdrop_tint_art">Sampul album</string>
+    <string name="backdrop_tint_hue">Pergeseran rona</string>
+    <string name="backdrop_hue_value">Rona: %1$d°</string>
 </resources>

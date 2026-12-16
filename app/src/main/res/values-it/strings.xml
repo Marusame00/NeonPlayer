@@ -100,7 +100,6 @@
     <string name="track_info">Info brano</string>
     <string name="track_remove_library">Rimuovi dalla libreria</string>
     <string name="track_drag_reorder">Trascina per riordinare</string>
-    <string name="track_info_readonly">La modifica dei tag è di sola lettura.</string>
     <string name="track_info_title">Titolo</string>
     <string name="track_info_artist">Artista</string>
     <string name="track_info_album">Album</string>
@@ -233,4 +232,17 @@
     <string name="album_various_artists">Artisti vari</string>
     <string name="settings_theme_art_colors">Colori dalla copertina</string>
     <string name="settings_theme_art_colors_sub">Ricolora tutta l\'app per brano; le tonalità sotto sono il ripiego</string>
+    <string name="track_edit">Modifica tag</string>
+    <string name="edit_previous">Brano precedente</string>
+    <string name="edit_next">Brano successivo</string>
+    <string name="edit_position">%1$d di %2$d</string>
+    <string name="edit_hint">Le frecce, o Fine sulla tastiera, salvano questo brano e passano al successivo. Le modifiche restano in NeonPlayer; il file audio non viene modificato.</string>
+    <string name="backdrop_scene_synthwave">Synthwave (live)</string>
+    <string name="backdrop_scene_forest">Foresta mistica (live)</string>
+    <string name="backdrop_badge_live">LIVE</string>
+    <string name="backdrop_tint_title">Colori della scena live</string>
+    <string name="backdrop_tint_off">Originale</string>
+    <string name="backdrop_tint_art">Copertina</string>
+    <string name="backdrop_tint_hue">Cambio di tonalità</string>
+    <string name="backdrop_hue_value">Tonalità: %1$d°</string>
 </resources>

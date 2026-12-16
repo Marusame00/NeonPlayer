@@ -100,7 +100,6 @@
     <string name="track_info">ट्रैक जानकारी</string>
     <string name="track_remove_library">लाइब्रेरी से हटाएँ</string>
     <string name="track_drag_reorder">क्रम बदलने के लिए खींचें</string>
-    <string name="track_info_readonly">टैग संपादन केवल पढ़ने के लिए है।</string>
     <string name="track_info_title">शीर्षक</string>
     <string name="track_info_artist">कलाकार</string>
     <string name="track_info_album">एल्बम</string>
@@ -233,4 +232,17 @@
     <string name="album_various_artists">विविध कलाकार</string>
     <string name="settings_theme_art_colors">एल्बम आर्ट के रंग</string>
     <string name="settings_theme_art_colors_sub">हर ट्रैक के अनुसार पूरा ऐप रंगता है; नीचे के रंग विकल्प के रूप में रहते हैं</string>
+    <string name="track_edit">टैग संपादित करें</string>
+    <string name="edit_previous">पिछला गाना</string>
+    <string name="edit_next">अगला गाना</string>
+    <string name="edit_position">%2$d में से %1$d</string>
+    <string name="edit_hint">तीर या कीबोर्ड पर Done इस गाने को सेव करके अगले गाने पर ले जाते हैं। बदलाव NeonPlayer में ही रहते हैं; ऑडियो फ़ाइल नहीं बदलती।</string>
+    <string name="backdrop_scene_synthwave">सिंथवेव (लाइव)</string>
+    <string name="backdrop_scene_forest">रहस्यमय जंगल (लाइव)</string>
+    <string name="backdrop_badge_live">लाइव</string>
+    <string name="backdrop_tint_title">लाइव दृश्य के रंग</string>
+    <string name="backdrop_tint_off">मूल</string>
+    <string name="backdrop_tint_art">एल्बम आर्ट</string>
+    <string name="backdrop_tint_hue">ह्यू शिफ्ट</string>
+    <string name="backdrop_hue_value">ह्यू: %1$d°</string>
 </resources>

@@ -80,6 +80,7 @@ fun LibraryPanel(
     val openPlaylistTracks by vm.openPlaylistTracks.collectAsStateWithLifecycle()
 
     val infoTrack = remember { mutableStateOf<Track?>(null) }
+    val editTarget = remember { mutableStateOf<Pair<List<Track>, Int>?>(null) }
     val addTarget = remember { mutableStateOf<List<Track>?>(null) }
     val newPlaylistTracks = remember { mutableStateOf<List<Track>?>(null) }
     var newPlaylistName by remember { mutableStateOf("") }
@@ -99,6 +100,16 @@ fun LibraryPanel(
                 onAddToQueue = { vm.addToQueue(listOf(track)) },
                 onAddToPlaylist = { addTarget.value = listOf(track) },
                 onInfo = { infoTrack.value = track },
+                onEdit = {
+                    val context = when (vm.tab.value) {
+                        LibraryTab.SONGS -> vm.songs.value
+                        LibraryTab.ALBUMS -> vm.albums.value.firstOrNull { g -> g.tracks.any { it.id == track.id } }?.tracks
+                        LibraryTab.ARTISTS -> vm.artists.value.firstOrNull { g -> g.tracks.any { it.id == track.id } }?.tracks
+                        LibraryTab.FOLDERS -> vm.folders.value.firstOrNull { g -> g.tracks.any { it.id == track.id } }?.tracks
+                        LibraryTab.PLAYLISTS -> vm.openPlaylistTracks.value
+                    }?.takeIf { list -> list.any { it.id == track.id } } ?: listOf(track)
+                    editTarget.value = context to context.indexOfFirst { it.id == track.id }
+                },
                 onRemove = { vm.removeTracks(listOf(track.id)) },
             )
         }
@@ -313,6 +324,16 @@ fun LibraryPanel(
     val info = infoTrack.value
     if (info != null) {
         TrackInfoDialog(track = info, onDismiss = { infoTrack.value = null })
+    }
+
+    val editing = editTarget.value
+    if (editing != null) {
+        EditTrackDialog(
+            tracks = editing.first,
+            startIndex = editing.second,
+            onSave = vm::updateMetadata,
+            onDismiss = { editTarget.value = null },
+        )
     }
 
     val target = addTarget.value

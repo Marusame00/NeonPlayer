@@ -100,7 +100,6 @@
     <string name="track_info">Informações da faixa</string>
     <string name="track_remove_library">Remover da biblioteca</string>
     <string name="track_drag_reorder">Arraste para reordenar</string>
-    <string name="track_info_readonly">A edição de tags é somente leitura.</string>
     <string name="track_info_title">Título</string>
     <string name="track_info_artist">Artista</string>
     <string name="track_info_album">Álbum</string>
@@ -233,4 +232,17 @@
     <string name="album_various_artists">Vários artistas</string>
     <string name="settings_theme_art_colors">Cores da capa do álbum</string>
     <string name="settings_theme_art_colors_sub">Recolore o app inteiro por faixa; os tons abaixo são o reserva</string>
+    <string name="track_edit">Editar tags</string>
+    <string name="edit_previous">Música anterior</string>
+    <string name="edit_next">Próxima música</string>
+    <string name="edit_position">%1$d de %2$d</string>
+    <string name="edit_hint">As setas, ou Concluído no teclado, salvam esta música e passam para a próxima. As alterações ficam no NeonPlayer; o arquivo de áudio não é modificado.</string>
+    <string name="backdrop_scene_synthwave">Synthwave (ao vivo)</string>
+    <string name="backdrop_scene_forest">Floresta mística (ao vivo)</string>
+    <string name="backdrop_badge_live">AO VIVO</string>
+    <string name="backdrop_tint_title">Cores da cena</string>
+    <string name="backdrop_tint_off">Original</string>
+    <string name="backdrop_tint_art">Capa do álbum</string>
+    <string name="backdrop_tint_hue">Mudança de matiz</string>
+    <string name="backdrop_hue_value">Matiz: %1$d°</string>
 </resources>

@@ -42,6 +42,9 @@ import coil3.request.ImageRequest
 import coil3.video.videoFrameMillis
 import com.neonplayer.R
 import com.neonplayer.domain.model.AppSettings
+import com.neonplayer.domain.model.BackdropTint
+import com.neonplayer.domain.model.Track
+import com.neonplayer.ui.visualizer.rememberArtAccents
 import com.neonplayer.ui.components.gridTexture
 import com.neonplayer.ui.theme.Neon
 import java.io.File
@@ -53,6 +56,7 @@ fun Backdrop(
     settings: AppSettings,
     modifier: Modifier = Modifier,
     forceStatic: Boolean = false,
+    track: Track? = null,
 ) {
     val context = LocalContext.current
     val palette = Neon.palette
@@ -61,7 +65,16 @@ fun Backdrop(
     }
     Box(modifier.fillMaxSize()) {
         val playUri = option.playUri
-        if (forceStatic || settings.batterySaver || option.kind == BackdropKind.STATIC || playUri == null) {
+        if (option.kind == BackdropKind.SCENE) {
+            val defaults = defaultSceneColors(option.id)
+            val art = rememberArtAccents(track, settings.backdropTint == BackdropTint.ALBUM_ART)
+            val colors = when (settings.backdropTint) {
+                BackdropTint.OFF -> defaults
+                BackdropTint.ALBUM_ART -> art ?: defaults
+                BackdropTint.HUE -> hueSceneColors(settings.backdropHue)
+            }
+            SceneBackdrop(option.id, colors, animate = !forceStatic && !settings.batterySaver && !Neon.style.reduceMotion)
+        } else if (forceStatic || settings.batterySaver || option.kind == BackdropKind.STATIC || playUri == null) {
             StaticBackdrop(Modifier.fillMaxSize())
         } else {
             VideoBackdrop(playUri, Modifier.fillMaxSize())
@@ -194,6 +207,10 @@ fun VideoBackdrop(uri: String, modifier: Modifier = Modifier) {
 fun BackdropThumbnail(option: BackdropOption, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val assetFile = option.assetFile
+    if (option.kind == BackdropKind.SCENE) {
+        SceneBackdrop(option.id, defaultSceneColors(option.id), animate = false, modifier = modifier)
+        return
+    }
     if (option.kind == BackdropKind.STATIC || option.thumbUri == null) {
         StaticBackdrop(modifier)
         return

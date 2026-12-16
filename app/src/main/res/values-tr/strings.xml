@@ -100,7 +100,6 @@
     <string name="track_info">Parça bilgisi</string>
     <string name="track_remove_library">Kitaplıktan kaldır</string>
     <string name="track_drag_reorder">Sıralamak için sürükle</string>
-    <string name="track_info_readonly">Etiket düzenleme yalnızca okunabilir.</string>
     <string name="track_info_title">Başlık</string>
     <string name="track_info_artist">Sanatçı</string>
     <string name="track_info_album">Albüm</string>
@@ -233,4 +232,17 @@
     <string name="album_various_artists">Çeşitli sanatçılar</string>
     <string name="settings_theme_art_colors">Albüm kapağı renkleri</string>
     <string name="settings_theme_art_colors_sub">Tüm uygulamayı parçaya göre yeniden renklendirir; aşağıdaki tonlar yedektir</string>
+    <string name="track_edit">Etiketleri düzenle</string>
+    <string name="edit_previous">Önceki şarkı</string>
+    <string name="edit_next">Sonraki şarkı</string>
+    <string name="edit_position">%1$d / %2$d</string>
+    <string name="edit_hint">Oklar veya klavyedeki Bitti, bu şarkıyı kaydedip sonrakine geçer. Değişiklikler NeonPlayer içinde tutulur; ses dosyasının kendisi değiştirilmez.</string>
+    <string name="backdrop_scene_synthwave">Synthwave (canlı)</string>
+    <string name="backdrop_scene_forest">Gizemli orman (canlı)</string>
+    <string name="backdrop_badge_live">CANLI</string>
+    <string name="backdrop_tint_title">Canlı sahne renkleri</string>
+    <string name="backdrop_tint_off">Orijinal</string>
+    <string name="backdrop_tint_art">Albüm kapağı</string>
+    <string name="backdrop_tint_hue">Ton kaydırma</string>
+    <string name="backdrop_hue_value">Ton: %1$d°</string>
 </resources>

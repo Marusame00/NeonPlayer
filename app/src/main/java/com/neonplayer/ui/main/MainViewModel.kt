@@ -248,6 +248,21 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun updateMetadata(
+        id: Long,
+        title: String,
+        artist: String,
+        album: String,
+        albumArtist: String,
+        trackNumber: Int,
+        discNumber: Int,
+        year: Int,
+    ) {
+        scope.launch {
+            libraryRepository.updateMetadata(id, title, artist, album, albumArtist, trackNumber, discNumber, year)
+        }
+    }
+
     fun removeTracks(ids: List<Long>) {
         if (ids.isEmpty()) return
         scope.launch {

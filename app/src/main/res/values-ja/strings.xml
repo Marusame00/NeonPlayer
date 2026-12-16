@@ -100,7 +100,6 @@
     <string name="track_info">曲の情報</string>
     <string name="track_remove_library">ライブラリから削除</string>
     <string name="track_drag_reorder">ドラッグで並べ替え</string>
-    <string name="track_info_readonly">タグ編集は読み取り専用です。</string>
     <string name="track_info_title">タイトル</string>
     <string name="track_info_artist">アーティスト</string>
     <string name="track_info_album">アルバム</string>
@@ -233,4 +232,17 @@
     <string name="album_various_artists">オムニバス</string>
     <string name="settings_theme_art_colors">アルバムアートの色</string>
     <string name="settings_theme_art_colors_sub">曲ごとにアプリ全体の色が変わります。下の色相は代替です</string>
+    <string name="track_edit">タグを編集</string>
+    <string name="edit_previous">前の曲</string>
+    <string name="edit_next">次の曲</string>
+    <string name="edit_position">%1$d / %2$d</string>
+    <string name="edit_hint">矢印、またはキーボードの完了を押すと、この曲を保存して次の曲へ移動します。変更は NeonPlayer 内に保存され、音声ファイル自体は変更されません。</string>
+    <string name="backdrop_scene_synthwave">シンセウェーブ（ライブ）</string>
+    <string name="backdrop_scene_forest">神秘の森（ライブ）</string>
+    <string name="backdrop_badge_live">ライブ</string>
+    <string name="backdrop_tint_title">ライブシーンの色</string>
+    <string name="backdrop_tint_off">オリジナル</string>
+    <string name="backdrop_tint_art">アルバムアート</string>
+    <string name="backdrop_tint_hue">色相シフト</string>
+    <string name="backdrop_hue_value">色相: %1$d°</string>
 </resources>

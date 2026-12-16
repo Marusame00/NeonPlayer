@@ -131,6 +131,8 @@ fun BackdropPickerScreen(
                 }
             }
             Spacer(Modifier.height(8.dp))
+            BackdropTintControls(vm, settings)
+            Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(
                     R.string.settings_dim_percent,
@@ -241,7 +243,7 @@ private fun BackdropKindBadge(
     modifier: Modifier = Modifier,
 ) {
     val palette = Neon.palette
-    val video = kind == BackdropKind.VIDEO
+    val video = kind != BackdropKind.STATIC
     val accent = if (video) palette.secondary else palette.primary
     Box(
         modifier = modifier
@@ -251,7 +253,9 @@ private fun BackdropKindBadge(
             .padding(horizontal = 6.dp, vertical = 2.dp),
     ) {
         Text(
-            text = if (video) {
+            text = if (kind == BackdropKind.SCENE) {
+                stringResource(R.string.backdrop_badge_live)
+            } else if (video) {
                 stringResource(R.string.backdrop_badge_video)
             } else {
                 stringResource(R.string.backdrop_badge_still)

@@ -12,7 +12,12 @@ enum class OrientationLock { LANDSCAPE, AUTO, PORTRAIT }
 
 enum class ReplayGainMode { OFF, TRACK, ALBUM }
 
+enum class BackdropTint { OFF, ALBUM_ART, HUE }
+
 const val BACKDROP_STATIC = "static"
+const val BACKDROP_SCENE_PREFIX = "scene:"
+const val BACKDROP_SCENE_SYNTHWAVE = "scene:synthwave"
+const val BACKDROP_SCENE_FOREST = "scene:forest"
 const val BACKDROP_ASSET_PREFIX = "asset:"
 const val BACKDROP_CUSTOM_PREFIX = "custom:"
 
@@ -25,6 +30,8 @@ data class AppSettings(
     val backdropId: String = BACKDROP_STATIC,
     val backdropDim: Float = 0.45f,
     val backdropVignette: Boolean = true,
+    val backdropTint: BackdropTint = BackdropTint.OFF,
+    val backdropHue: Int = 190,
     val batterySaver: Boolean = false,
     val customBackdrops: List<String> = emptyList(),
     val visualizer: VisualizerStyle = VisualizerStyle.BARS,

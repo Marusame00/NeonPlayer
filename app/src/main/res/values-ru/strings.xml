@@ -100,7 +100,6 @@
     <string name="track_info">О треке</string>
     <string name="track_remove_library">Убрать из библиотеки</string>
     <string name="track_drag_reorder">Перетащите для сортировки</string>
-    <string name="track_info_readonly">Редактирование тегов доступно только для чтения.</string>
     <string name="track_info_title">Название</string>
     <string name="track_info_artist">Исполнитель</string>
     <string name="track_info_album">Альбом</string>
@@ -245,4 +244,17 @@
     <string name="album_various_artists">Разные исполнители</string>
     <string name="settings_theme_art_colors">Цвета обложки альбома</string>
     <string name="settings_theme_art_colors_sub">Перекрашивает всё приложение под трек; оттенки ниже запасные</string>
+    <string name="track_edit">Изменить теги</string>
+    <string name="edit_previous">Предыдущий трек</string>
+    <string name="edit_next">Следующий трек</string>
+    <string name="edit_position">%1$d из %2$d</string>
+    <string name="edit_hint">Стрелки или «Готово» на клавиатуре сохраняют этот трек и переходят к следующему. Изменения хранятся в NeonPlayer; сам аудиофайл не изменяется.</string>
+    <string name="backdrop_scene_synthwave">Синтвейв (живой)</string>
+    <string name="backdrop_scene_forest">Мистический лес (живой)</string>
+    <string name="backdrop_badge_live">LIVE</string>
+    <string name="backdrop_tint_title">Цвета живой сцены</string>
+    <string name="backdrop_tint_off">Оригинал</string>
+    <string name="backdrop_tint_art">Обложка альбома</string>
+    <string name="backdrop_tint_hue">Сдвиг оттенка</string>
+    <string name="backdrop_hue_value">Оттенок: %1$d°</string>
 </resources>

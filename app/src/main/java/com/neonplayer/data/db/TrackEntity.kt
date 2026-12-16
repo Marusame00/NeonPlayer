@@ -1,5 +1,6 @@
 package com.neonplayer.data.db
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
@@ -40,6 +41,7 @@ data class TrackEntity(
     val missing: Boolean,
     val manualOrder: Int,
     val titleSort: String,
+    @ColumnInfo(defaultValue = "0") val edited: Boolean = false,
 )
 
 fun TrackEntity.toTrack(): Track = Track(

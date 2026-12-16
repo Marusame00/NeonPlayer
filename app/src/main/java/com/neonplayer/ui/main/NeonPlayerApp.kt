@@ -75,7 +75,7 @@ fun NeonPlayerApp(
     }
 
     Box(modifier = Modifier.fillMaxSize().imePadding()) {
-        Backdrop(settings = settings)
+        Backdrop(settings = settings, track = player.currentTrack)
         Crossfade(
             targetState = stageMode,
             animationSpec = tween(fadeMs),

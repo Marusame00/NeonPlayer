@@ -100,7 +100,6 @@
     <string name="track_info">曲目信息</string>
     <string name="track_remove_library">从音乐库移除</string>
     <string name="track_drag_reorder">拖动以重新排序</string>
-    <string name="track_info_readonly">标签编辑为只读。</string>
     <string name="track_info_title">标题</string>
     <string name="track_info_artist">艺术家</string>
     <string name="track_info_album">专辑</string>
@@ -233,4 +232,17 @@
     <string name="album_various_artists">多位艺术家</string>
     <string name="settings_theme_art_colors">专辑封面颜色</string>
     <string name="settings_theme_art_colors_sub">按曲目为整个应用换色；下方色相作为备用</string>
+    <string name="track_edit">编辑标签</string>
+    <string name="edit_previous">上一首</string>
+    <string name="edit_next">下一首</string>
+    <string name="edit_position">第 %1$d 首，共 %2$d 首</string>
+    <string name="edit_hint">点击箭头或键盘上的“完成”会保存当前歌曲并切换到下一首。更改仅保存在 NeonPlayer 中，不会修改音频文件本身。</string>
+    <string name="backdrop_scene_synthwave">合成波（动态）</string>
+    <string name="backdrop_scene_forest">神秘森林（动态）</string>
+    <string name="backdrop_badge_live">动态</string>
+    <string name="backdrop_tint_title">动态场景颜色</string>
+    <string name="backdrop_tint_off">原色</string>
+    <string name="backdrop_tint_art">专辑封面</string>
+    <string name="backdrop_tint_hue">色相偏移</string>
+    <string name="backdrop_hue_value">色相：%1$d°</string>
 </resources>

@@ -100,7 +100,6 @@
     <string name="track_info">Informacje o utworze</string>
     <string name="track_remove_library">Usuń z biblioteki</string>
     <string name="track_drag_reorder">Przeciągnij, aby zmienić kolejność</string>
-    <string name="track_info_readonly">Edycja tagów jest tylko do odczytu.</string>
     <string name="track_info_title">Tytuł</string>
     <string name="track_info_artist">Wykonawca</string>
     <string name="track_info_album">Album</string>
@@ -245,4 +244,17 @@
     <string name="album_various_artists">Różni wykonawcy</string>
     <string name="settings_theme_art_colors">Kolory z okładki albumu</string>
     <string name="settings_theme_art_colors_sub">Zmienia kolory całej aplikacji dla każdego utworu; odcienie poniżej są zapasowe</string>
+    <string name="track_edit">Edytuj tagi</string>
+    <string name="edit_previous">Poprzedni utwór</string>
+    <string name="edit_next">Następny utwór</string>
+    <string name="edit_position">%1$d z %2$d</string>
+    <string name="edit_hint">Strzałki lub Gotowe na klawiaturze zapisują ten utwór i przechodzą do następnego. Zmiany pozostają w NeonPlayer; sam plik audio nie jest zmieniany.</string>
+    <string name="backdrop_scene_synthwave">Synthwave (na żywo)</string>
+    <string name="backdrop_scene_forest">Mistyczny las (na żywo)</string>
+    <string name="backdrop_badge_live">NA ŻYWO</string>
+    <string name="backdrop_tint_title">Kolory sceny</string>
+    <string name="backdrop_tint_off">Oryginał</string>
+    <string name="backdrop_tint_art">Okładka albumu</string>
+    <string name="backdrop_tint_hue">Przesunięcie barwy</string>
+    <string name="backdrop_hue_value">Barwa: %1$d°</string>
 </resources>

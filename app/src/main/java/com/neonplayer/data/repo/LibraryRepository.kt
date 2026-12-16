@@ -6,6 +6,7 @@ import androidx.room.withTransaction
 import com.neonplayer.R
 import com.neonplayer.data.db.NeonDatabase
 import com.neonplayer.data.db.TrackEntity
+import com.neonplayer.data.db.titleSortKey
 import com.neonplayer.data.db.toTrack
 import com.neonplayer.data.scan.MediaStoreScanner
 import com.neonplayer.data.scan.SafImporter
@@ -182,7 +183,24 @@ class LibraryRepository(
                             order += 1
                             inserts.add(item.toEntity(0L, order))
                         } else {
-                            updates.add(item.toEntity(old.id, old.manualOrder, old.dateAdded))
+                            val fresh = item.toEntity(old.id, old.manualOrder, old.dateAdded)
+                            updates.add(
+                                if (old.edited) {
+                                    fresh.copy(
+                                        title = old.title,
+                                        artist = old.artist,
+                                        album = old.album,
+                                        albumArtist = old.albumArtist,
+                                        trackNumber = old.trackNumber,
+                                        discNumber = old.discNumber,
+                                        year = old.year,
+                                        titleSort = old.titleSort,
+                                        edited = true,
+                                    )
+                                } else {
+                                    fresh
+                                },
+                            )
                         }
                     }
                     val present = scanned.mapTo(HashSet(scanned.size)) { it.uri }
@@ -208,6 +226,24 @@ class LibraryRepository(
 
     suspend fun importFolder(treeUri: Uri): Int = withContext(Dispatchers.IO) {
         insertScanned(safImporter.importTree(treeUri))
+    }
+
+    suspend fun updateMetadata(
+        id: Long,
+        title: String,
+        artist: String,
+        album: String,
+        albumArtist: String,
+        trackNumber: Int,
+        discNumber: Int,
+        year: Int,
+    ) = withContext(Dispatchers.IO) {
+        val cleanTitle = title.trim()
+        trackDao.updateMetadata(
+            id, cleanTitle, artist.trim(), album.trim(), albumArtist.trim(),
+            trackNumber.coerceAtLeast(0), discNumber.coerceAtLeast(0), year.coerceAtLeast(0),
+            titleSortKey(cleanTitle),
+        )
     }
 
     suspend fun removeTracks(ids: List<Long>) = withContext(Dispatchers.IO) {

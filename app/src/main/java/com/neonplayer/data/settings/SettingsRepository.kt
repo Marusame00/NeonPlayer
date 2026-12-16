@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.neonplayer.domain.model.AppSettings
+import com.neonplayer.domain.model.BackdropTint
 import com.neonplayer.domain.model.EqProfile
 import com.neonplayer.domain.model.RepeatMode
 import com.neonplayer.domain.model.SavedPlaybackState
@@ -48,6 +49,8 @@ class SettingsRepository(
             prefs[Keys.BACKDROP_ID] = next.backdropId
             prefs[Keys.BACKDROP_DIM] = next.backdropDim
             prefs[Keys.BACKDROP_VIGNETTE] = next.backdropVignette
+            prefs[Keys.BACKDROP_TINT] = next.backdropTint.name
+            prefs[Keys.BACKDROP_HUE] = next.backdropHue
             prefs[Keys.BATTERY_SAVER] = next.batterySaver
             prefs[Keys.CUSTOM_BACKDROPS] = next.customBackdrops.joinToString("\n")
             prefs[Keys.VISUALIZER] = next.visualizer.name
@@ -109,6 +112,10 @@ class SettingsRepository(
             backdropId = this[Keys.BACKDROP_ID] ?: defaults.backdropId,
             backdropDim = this[Keys.BACKDROP_DIM] ?: defaults.backdropDim,
             backdropVignette = this[Keys.BACKDROP_VIGNETTE] ?: defaults.backdropVignette,
+            backdropTint = this[Keys.BACKDROP_TINT]
+                ?.let { name -> runCatching { BackdropTint.valueOf(name) }.getOrNull() }
+                ?: defaults.backdropTint,
+            backdropHue = this[Keys.BACKDROP_HUE] ?: defaults.backdropHue,
             batterySaver = this[Keys.BATTERY_SAVER] ?: defaults.batterySaver,
             customBackdrops = this[Keys.CUSTOM_BACKDROPS]
                 ?.split('\n')
@@ -186,6 +193,8 @@ class SettingsRepository(
         val BACKDROP_ID = stringPreferencesKey("backdrop_id")
         val BACKDROP_DIM = floatPreferencesKey("backdrop_dim")
         val BACKDROP_VIGNETTE = booleanPreferencesKey("backdrop_vignette")
+        val BACKDROP_TINT = stringPreferencesKey("backdrop_tint")
+        val BACKDROP_HUE = intPreferencesKey("backdrop_hue")
         val BATTERY_SAVER = booleanPreferencesKey("battery_saver")
         val CUSTOM_BACKDROPS = stringPreferencesKey("custom_backdrops")
         val VISUALIZER = stringPreferencesKey("visualizer")

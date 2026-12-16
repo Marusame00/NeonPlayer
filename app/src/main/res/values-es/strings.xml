@@ -100,7 +100,6 @@
     <string name="track_info">Información de la pista</string>
     <string name="track_remove_library">Quitar de la biblioteca</string>
     <string name="track_drag_reorder">Arrastrar para reordenar</string>
-    <string name="track_info_readonly">La edición de etiquetas es solo de lectura.</string>
     <string name="track_info_title">Título</string>
     <string name="track_info_artist">Artista</string>
     <string name="track_info_album">Álbum</string>
@@ -233,4 +232,17 @@
     <string name="album_various_artists">Varios artistas</string>
     <string name="settings_theme_art_colors">Colores de la portada</string>
     <string name="settings_theme_art_colors_sub">Recolorea toda la app según la pista; los tonos de abajo son la alternativa</string>
+    <string name="track_edit">Editar etiquetas</string>
+    <string name="edit_previous">Canción anterior</string>
+    <string name="edit_next">Canción siguiente</string>
+    <string name="edit_position">%1$d de %2$d</string>
+    <string name="edit_hint">Las flechas, o Listo en el teclado, guardan esta canción y pasan a la siguiente. Los cambios se quedan en NeonPlayer; el archivo de audio no se modifica.</string>
+    <string name="backdrop_scene_synthwave">Synthwave (en vivo)</string>
+    <string name="backdrop_scene_forest">Bosque místico (en vivo)</string>
+    <string name="backdrop_badge_live">EN VIVO</string>
+    <string name="backdrop_tint_title">Colores de la escena</string>
+    <string name="backdrop_tint_off">Original</string>
+    <string name="backdrop_tint_art">Portada del álbum</string>
+    <string name="backdrop_tint_hue">Cambio de tono</string>
+    <string name="backdrop_hue_value">Tono: %1$d°</string>
 </resources>

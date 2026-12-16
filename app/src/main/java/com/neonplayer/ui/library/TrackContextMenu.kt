@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -17,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.PlaylistAdd
@@ -33,6 +35,10 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
@@ -53,6 +59,7 @@ data class TrackMenuActions(
     val onAddToPlaylist: () -> Unit,
     val onPlay: (() -> Unit)? = null,
     val onInfo: (() -> Unit)? = null,
+    val onEdit: (() -> Unit)? = null,
     val onRemove: (() -> Unit)? = null,
     val removeLabel: String = "",
 )
@@ -96,6 +103,13 @@ fun TrackContextMenu(
             MenuEntry(stringResource(R.string.track_info), Icons.Rounded.Info) {
                 onDismiss()
                 info()
+            }
+        }
+        val edit = actions.onEdit
+        if (edit != null) {
+            MenuEntry(stringResource(R.string.track_edit), Icons.Rounded.Edit) {
+                onDismiss()
+                edit()
             }
         }
         val remove = actions.onRemove
@@ -147,6 +161,7 @@ fun NeonDialog(
     modifier: Modifier = Modifier,
     dismissLabel: String = stringResource(R.string.action_cancel),
     confirmEnabled: Boolean = true,
+    titleActions: (@Composable RowScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val palette = Neon.palette
@@ -156,7 +171,23 @@ fun NeonDialog(
         containerColor = palette.surfaceHigh,
         shape = RoundedCornerShape(NeonShapes.CardRadius),
         title = {
-            Text(text = title.uppercase(), style = NeonType.Label, color = palette.primary)
+            if (titleActions == null) {
+                Text(text = title.uppercase(), style = NeonType.Label, color = palette.primary)
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = title.uppercase(),
+                        style = NeonType.Label,
+                        color = palette.primary,
+                        modifier = Modifier.weight(1f),
+                    )
+                    titleActions()
+                }
+            }
         },
         text = {
             Column(
@@ -185,6 +216,8 @@ fun NeonTextField(
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
     placeholder: String = "",
+    numeric: Boolean = false,
+    onDone: (() -> Unit)? = null,
 ) {
     val palette = Neon.palette
     OutlinedTextField(
@@ -192,6 +225,11 @@ fun NeonTextField(
         onValueChange = onValueChange,
         modifier = modifier.fillMaxWidth(),
         singleLine = true,
+        keyboardOptions = KeyboardOptions(
+            keyboardType = if (numeric) KeyboardType.Number else KeyboardType.Text,
+            imeAction = if (onDone != null) ImeAction.Done else ImeAction.Default,
+        ),
+        keyboardActions = KeyboardActions(onDone = { onDone?.invoke() }),
         textStyle = NeonType.Body,
         placeholder = {
             Text(text = placeholder, style = NeonType.Body, color = palette.textMuted)
@@ -211,7 +249,6 @@ fun NeonTextField(
 
 @Composable
 fun TrackInfoDialog(track: Track, onDismiss: () -> Unit) {
-    val palette = Neon.palette
     NeonDialog(
         title = stringResource(R.string.track_info),
         onDismiss = onDismiss,
@@ -242,12 +279,6 @@ fun TrackInfoDialog(track: Track, onDismiss: () -> Unit) {
         InfoRow(stringResource(R.string.track_info_folder), track.folder.ifBlank { "—" })
         InfoRow(stringResource(R.string.track_info_uri), track.uri)
         InfoRow(stringResource(R.string.track_info_date_added), formatDate(track.dateAdded))
-        Spacer(Modifier.height(6.dp))
-        Text(
-            text = stringResource(R.string.track_info_readonly),
-            style = NeonType.BodySmall,
-            color = palette.textMuted,
-        )
     }
 }
 

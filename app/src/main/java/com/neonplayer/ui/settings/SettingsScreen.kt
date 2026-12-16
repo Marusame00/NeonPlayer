@@ -57,6 +57,7 @@ import com.neonplayer.domain.model.ScanState
 import com.neonplayer.domain.model.StageLayout
 import com.neonplayer.domain.model.VisualizerStyle
 import com.neonplayer.ui.backdrop.BackdropCatalog
+import com.neonplayer.ui.backdrop.BackdropKind
 import com.neonplayer.ui.components.FlatIconButton
 import com.neonplayer.ui.components.GlassButton
 import com.neonplayer.ui.components.NeonCard
@@ -381,6 +382,10 @@ private fun BackdropSection(vm: MainViewModel, settings: AppSettings) {
             },
         )
         Spacer(Modifier.height(4.dp))
+        if (current.kind == BackdropKind.SCENE) {
+            BackdropTintControls(vm, settings)
+            Spacer(Modifier.height(8.dp))
+        }
         Text(
             text = stringResource(
                 R.string.settings_dim_percent,

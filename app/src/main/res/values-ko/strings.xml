@@ -100,7 +100,6 @@
     <string name="track_info">곡 정보</string>
     <string name="track_remove_library">라이브러리에서 제거</string>
     <string name="track_drag_reorder">드래그하여 순서 변경</string>
-    <string name="track_info_readonly">태그 편집은 읽기 전용입니다.</string>
     <string name="track_info_title">제목</string>
     <string name="track_info_artist">아티스트</string>
     <string name="track_info_album">앨범</string>
@@ -233,4 +232,17 @@
     <string name="album_various_artists">여러 아티스트</string>
     <string name="settings_theme_art_colors">앨범 아트 색상</string>
     <string name="settings_theme_art_colors_sub">곡마다 앱 전체 색이 바뀝니다. 아래 색조는 대체용입니다</string>
+    <string name="track_edit">태그 편집</string>
+    <string name="edit_previous">이전 곡</string>
+    <string name="edit_next">다음 곡</string>
+    <string name="edit_position">%1$d / %2$d</string>
+    <string name="edit_hint">화살표 또는 키보드의 완료를 누르면 이 곡을 저장하고 다음 곡으로 이동합니다. 변경 내용은 NeonPlayer에만 저장되며 오디오 파일은 수정되지 않습니다.</string>
+    <string name="backdrop_scene_synthwave">신스웨이브 (라이브)</string>
+    <string name="backdrop_scene_forest">신비한 숲 (라이브)</string>
+    <string name="backdrop_badge_live">라이브</string>
+    <string name="backdrop_tint_title">라이브 장면 색상</string>
+    <string name="backdrop_tint_off">원본</string>
+    <string name="backdrop_tint_art">앨범 아트</string>
+    <string name="backdrop_tint_hue">색조 이동</string>
+    <string name="backdrop_hue_value">색조: %1$d°</string>
 </resources>

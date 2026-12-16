@@ -9,12 +9,14 @@ import androidx.documentfile.provider.DocumentFile
 import com.neonplayer.R
 import com.neonplayer.domain.model.BACKDROP_ASSET_PREFIX
 import com.neonplayer.domain.model.BACKDROP_CUSTOM_PREFIX
+import com.neonplayer.domain.model.BACKDROP_SCENE_FOREST
+import com.neonplayer.domain.model.BACKDROP_SCENE_SYNTHWAVE
 import com.neonplayer.domain.model.BACKDROP_STATIC
 import java.io.File
 import java.io.FileOutputStream
 import java.util.concurrent.ConcurrentHashMap
 
-enum class BackdropKind { STATIC, VIDEO }
+enum class BackdropKind { STATIC, VIDEO, SCENE }
 
 data class BackdropOption(
     val id: String,
@@ -42,6 +44,24 @@ object BackdropCatalog {
                 BACKDROP_STATIC,
                 context.getString(R.string.backdrop_static),
                 BackdropKind.STATIC,
+                null,
+                null,
+            ),
+        )
+        options.add(
+            BackdropOption(
+                BACKDROP_SCENE_SYNTHWAVE,
+                context.getString(R.string.backdrop_scene_synthwave),
+                BackdropKind.SCENE,
+                null,
+                null,
+            ),
+        )
+        options.add(
+            BackdropOption(
+                BACKDROP_SCENE_FOREST,
+                context.getString(R.string.backdrop_scene_forest),
+                BackdropKind.SCENE,
                 null,
                 null,
             ),
