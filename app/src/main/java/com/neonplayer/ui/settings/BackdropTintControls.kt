@@ -26,7 +26,11 @@ import com.neonplayer.ui.theme.NeonType
 import kotlin.math.roundToInt
 
 @Composable
-fun BackdropTintControls(vm: MainViewModel, settings: AppSettings) {
+fun BackdropTintControls(
+    vm: MainViewModel,
+    settings: AppSettings,
+    onHueDrag: (Boolean) -> Unit = {},
+) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
             text = stringResource(R.string.backdrop_tint_title),
@@ -65,8 +69,11 @@ fun BackdropTintControls(vm: MainViewModel, settings: AppSettings) {
             NeonSlider(
                 value = settings.backdropHue.toFloat(),
                 onValueChange = { value -> vm.updateSettings { it.copy(backdropHue = value.roundToInt().coerceIn(0, 360)) } },
+                onValueChangeStart = { onHueDrag(true) },
+                onValueChangeFinished = { onHueDrag(false) },
                 valueRange = 0f..360f,
                 color = Color.hsv(settings.backdropHue.toFloat() % 360f, 0.85f, 1f),
+                deadZone = 72.dp,
             )
         }
     }

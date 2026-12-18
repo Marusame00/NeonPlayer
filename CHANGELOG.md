@@ -2,6 +2,13 @@
 
 Version codes are what Google Play tracks. `versionName` stays `1.0.0` for all of these.
 
+## versionCode 15 — build 15 (in progress, not released)
+
+- **Slider deadzone.** `NeonSlider` takes a `deadZone` width and ignores touches inside a centred band, so a vertical drag there scrolls the panel instead of changing the value. The band is drawn as a faint rounded strip with a three-dot grip. The hue sliders use a 72dp deadzone.
+- **Settings fade while dragging the backdrop hue.** The settings panel fades to 10% opacity while the backdrop hue slider is held and returns on release, so the scene is visible while the hue changes.
+- **Fireflies no longer jump.** Their phase multipliers were 0.8 and 1.2, which did not line up when the animation wrapped from 1 back to 0. They are now 1 and 2, so the motion is continuous across the loop.
+- Built, not yet checked on a device.
+
 ## versionCode 14 — build 14
 
 - **Tag editing.** Long-press a track, choose Edit tags, and change title, artist, album, album artist, track number, disc number and year. Up and down arrows save the current track and move to the neighbouring one, so a run of tracks can be tagged without reopening the dialog. A counter shows the position in the library.

@@ -235,9 +235,9 @@ private fun DrawScope.drawForestMask(
             val x = rnd.nextFloat() * w
             val y = h * (0.32f + rnd.nextFloat() * 0.6f)
             val off = rnd.nextFloat()
-            val ang = TWO_PI * (phase * (0.8f + (i % 2) * 0.4f) + off)
+            val ang = TWO_PI * (phase * (1f + (i % 2) * 1f) + off)
             val pos = Offset(x + sin(ang) * w * 0.010f, y + cos(ang * 1.3f) * h * 0.016f)
-            val glow = 0.2f + 0.8f * abs(sin(TWO_PI * (phase * 1.6f + off)))
+            val glow = 0.2f + 0.8f * abs(sin(TWO_PI * (phase * 2f + off)))
             drawCircle(b.copy(alpha = glow * 0.20f), h * 0.010f, pos, blendMode = BlendMode.Plus)
             drawCircle(Color.White.copy(alpha = glow * 0.75f), h * 0.0022f, pos, blendMode = BlendMode.Plus)
         }

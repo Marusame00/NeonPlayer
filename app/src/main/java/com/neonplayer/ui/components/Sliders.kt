@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import com.neonplayer.domain.model.formatDuration
 import com.neonplayer.ui.theme.Neon
 import com.neonplayer.ui.theme.NeonType
+import kotlin.math.abs
 
 @Composable
 fun NeonSlider(
@@ -51,10 +52,12 @@ fun NeonSlider(
     modifier: Modifier = Modifier,
     valueRange: ClosedFloatingPointRange<Float> = 0f..1f,
     onValueChangeFinished: (() -> Unit)? = null,
+    onValueChangeStart: (() -> Unit)? = null,
     color: Color = Neon.palette.primary,
     enabled: Boolean = true,
     thumbRadius: Dp = 7.dp,
     trackHeight: Dp = 4.dp,
+    deadZone: Dp = 0.dp,
 ) {
     val palette = Neon.palette
     var dragging by remember { mutableStateOf(false) }
@@ -64,12 +67,17 @@ fun NeonSlider(
         modifier = modifier
             .fillMaxWidth()
             .height(32.dp)
-            .pointerInput(enabled, valueRange) {
+            .pointerInput(enabled, valueRange, deadZone) {
                 if (!enabled) return@pointerInput
+                val deadHalf = deadZone.toPx() / 2f
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
+                    if (deadHalf > 0f && abs(down.position.x - size.width / 2f) <= deadHalf) {
+                        return@awaitEachGesture
+                    }
                     val width = size.width.toFloat().coerceAtLeast(1f)
                     dragging = true
+                    onValueChangeStart?.invoke()
                     fun emit(x: Float) {
                         val f = (x / width).coerceIn(0f, 1f)
                         onValueChange(valueRange.start + f * span)
@@ -95,6 +103,24 @@ fun NeonSlider(
         val trackWidth = (size.width - inset * 2f).coerceAtLeast(1f)
         val thumbX = inset + trackWidth * fraction
         val radius = if (dragging) r * 1.15f else r
+        if (deadZone > 0.dp) {
+            val bandW = deadZone.toPx() * 0.72f
+            drawRoundRect(
+                color = palette.textMuted.copy(alpha = 0.07f),
+                topLeft = Offset(size.width / 2f - bandW / 2f, 0f),
+                size = Size(bandW, size.height),
+                cornerRadius = CornerRadius(bandW / 2f, bandW / 2f),
+            )
+            val gripR = 1.4.dp.toPx()
+            val gap = 4.dp.toPx()
+            for (k in -1..1) {
+                drawCircle(
+                    color = palette.textMuted.copy(alpha = 0.45f),
+                    radius = gripR,
+                    center = Offset(size.width / 2f, cy + k * gap),
+                )
+            }
+        }
         val trackColor = palette.textMuted.copy(alpha = 0.25f)
         drawRoundRect(
             color = trackColor,

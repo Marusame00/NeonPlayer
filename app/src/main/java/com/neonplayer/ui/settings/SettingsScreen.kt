@@ -11,6 +11,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -42,6 +44,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -87,10 +90,17 @@ fun SettingsScreen(
     val folderLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocumentTree(),
     ) { uri -> if (uri != null) vm.importFolder(uri) }
+    var huePreview by remember { mutableStateOf(false) }
+    val panelAlpha by animateFloatAsState(
+        targetValue = if (huePreview) 0.10f else 1f,
+        animationSpec = tween(220),
+        label = "huePreview",
+    )
 
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .alpha(panelAlpha)
             .background(palette.base0.copy(alpha = 0.92f))
             .gridTexture(palette.primary.copy(alpha = 0.035f)),
     ) {
@@ -128,7 +138,7 @@ fun SettingsScreen(
                                 verticalArrangement = Arrangement.spacedBy(10.dp),
                             ) {
                                 AppearanceSection(vm, settings)
-                                BackdropSection(vm, settings)
+                                BackdropSection(vm, settings, onHueDrag = { huePreview = it })
                                 VisualizerSection(vm, settings)
                                 DisplaySection(vm, settings)
                             }
@@ -157,7 +167,7 @@ fun SettingsScreen(
                             verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
                             AppearanceSection(vm, settings)
-                            BackdropSection(vm, settings)
+                            BackdropSection(vm, settings, onHueDrag = { huePreview = it })
                             VisualizerSection(vm, settings)
                             StageSection(vm, settings)
                             PlaybackSection(vm, settings)
@@ -213,6 +223,7 @@ private fun HueRow(
             color = color,
             thumbRadius = 11.dp,
             trackHeight = 8.dp,
+            deadZone = 72.dp,
         )
     }
 }
@@ -367,7 +378,11 @@ private fun AppearanceSection(vm: MainViewModel, settings: AppSettings) {
 }
 
 @Composable
-private fun BackdropSection(vm: MainViewModel, settings: AppSettings) {
+private fun BackdropSection(
+    vm: MainViewModel,
+    settings: AppSettings,
+    onHueDrag: (Boolean) -> Unit,
+) {
     val context = LocalContext.current
     val current = BackdropCatalog.resolve(context, settings.backdropId, settings.customBackdrops)
     SettingsSection(title = stringResource(R.string.label_backdrops)) {
@@ -383,7 +398,7 @@ private fun BackdropSection(vm: MainViewModel, settings: AppSettings) {
         )
         Spacer(Modifier.height(4.dp))
         if (current.kind == BackdropKind.SCENE) {
-            BackdropTintControls(vm, settings)
+            BackdropTintControls(vm, settings, onHueDrag)
             Spacer(Modifier.height(8.dp))
         }
         Text(
