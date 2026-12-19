@@ -175,7 +175,7 @@ class LibraryRepository(
         null
     }
 
-    fun rescan() {
+    fun rescan(keepEdits: Boolean = true) {
         scope.launch {
             rescanMutex.withLock {
                 _scanState.value = ScanState.Scanning(0, 0)
@@ -194,7 +194,7 @@ class LibraryRepository(
                         } else {
                             val fresh = item.toEntity(old.id, old.manualOrder, old.dateAdded)
                             updates.add(
-                                if (old.edited) {
+                                if (old.edited && keepEdits) {
                                     fresh.copy(
                                         title = old.title,
                                         artist = old.artist,
@@ -253,44 +253,6 @@ class LibraryRepository(
             trackNumber.coerceAtLeast(0), discNumber.coerceAtLeast(0), year.coerceAtLeast(0),
             titleSortKey(cleanTitle),
         )
-    }
-
-    suspend fun writeTagsToFile(
-        id: Long,
-        title: String,
-        artist: String,
-        album: String,
-        albumArtist: String,
-        trackNumber: Int,
-        discNumber: Int,
-        year: Int,
-    ): TagWriteResult = withContext(Dispatchers.IO) {
-        val track = trackDao.getById(id) ?: return@withContext TagWriteResult.Unsupported
-        if (track.source != TrackSource.MEDIASTORE.name) return@withContext TagWriteResult.Unsupported
-        val uri = runCatching { Uri.parse(track.uri) }.getOrNull()
-            ?: return@withContext TagWriteResult.Unsupported
-        val values = ContentValues().apply {
-            put(MediaStore.MediaColumns.TITLE, title.trim())
-            put(MediaStore.MediaColumns.ARTIST, artist.trim())
-            put(MediaStore.MediaColumns.ALBUM, album.trim())
-            put(MediaStore.Audio.AudioColumns.TRACK, trackNumber.coerceAtLeast(0))
-            put(MediaStore.Audio.AudioColumns.YEAR, year.coerceAtLeast(0))
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                put(MediaStore.MediaColumns.ALBUM_ARTIST, albumArtist.trim())
-                put(MediaStore.MediaColumns.DISC_NUMBER, discNumber.coerceAtLeast(0))
-            }
-        }
-        try {
-            if (context.contentResolver.update(uri, values, null, null) > 0) {
-                TagWriteResult.Success
-            } else {
-                TagWriteResult.Unsupported
-            }
-        } catch (e: SecurityException) {
-            TagWriteResult.NeedsConsent(listOf(uri))
-        } catch (e: IllegalArgumentException) {
-            TagWriteResult.Unsupported
-        }
     }
 
     suspend fun removeTracks(ids: List<Long>) = withContext(Dispatchers.IO) {

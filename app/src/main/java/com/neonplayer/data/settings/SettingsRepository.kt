@@ -72,6 +72,7 @@ class SettingsRepository(
             prefs[Keys.LIBRARY_TAB] = next.libraryTab.name
             prefs[Keys.VOLUME] = next.volume
             prefs[Keys.LANGUAGE] = next.language
+            prefs[Keys.KEEP_EDITS] = next.keepTagEditsOnRescan
         }
     }
 
@@ -140,6 +141,7 @@ class SettingsRepository(
             libraryTab = enumOf(this[Keys.LIBRARY_TAB], defaults.libraryTab),
             volume = this[Keys.VOLUME] ?: defaults.volume,
             language = this[Keys.LANGUAGE] ?: defaults.language,
+            keepTagEditsOnRescan = this[Keys.KEEP_EDITS] ?: defaults.keepTagEditsOnRescan,
         )
     }
 
@@ -216,6 +218,7 @@ class SettingsRepository(
         val LIBRARY_TAB = stringPreferencesKey("library_tab")
         val VOLUME = floatPreferencesKey("volume")
         val LANGUAGE = stringPreferencesKey("language")
+        val KEEP_EDITS = booleanPreferencesKey("keep_tag_edits_on_rescan")
         val EQ_PROFILES = stringPreferencesKey("eq_profiles")
         val PLAYBACK_INDEX = intPreferencesKey("playback_index")
         val PLAYBACK_POSITION = longPreferencesKey("playback_position")

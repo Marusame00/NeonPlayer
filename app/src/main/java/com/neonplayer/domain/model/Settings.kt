@@ -53,6 +53,7 @@ data class AppSettings(
     val libraryTab: LibraryTab = LibraryTab.SONGS,
     val volume: Float = 1f,
     val language: String = "",
+    val keepTagEditsOnRescan: Boolean = true,
 )
 
 @Immutable

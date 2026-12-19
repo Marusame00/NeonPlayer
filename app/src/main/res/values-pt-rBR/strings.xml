@@ -245,13 +245,6 @@
     <string name="backdrop_tint_art">Capa do álbum</string>
     <string name="backdrop_tint_hue">Mudança de matiz</string>
     <string name="backdrop_hue_value">Matiz: %1$d°</string>
-    <string name="action_save_to_file">Salvar no arquivo</string>
-    <string name="edit_save_modes">Salvar mantém as alterações apenas no NeonPlayer e uma nova verificação as desfaz. Salvar no arquivo as grava no arquivo de áudio.</string>
-    <string name="toast_tags_saved_file">Tags gravadas no arquivo</string>
-    <string name="toast_tags_file_unsupported">Não é possível gravar neste arquivo</string>
-    <string name="settings_storage_access">Acesso ao armazenamento</string>
-    <string name="settings_storage_access_hint">Permite que Salvar no arquivo grave as tags nos seus arquivos de áudio. Sem isso, as edições ficam apenas no NeonPlayer.</string>
-    <string name="dialog_storage_needed_title">Acesso ao armazenamento necessário</string>
-    <string name="dialog_storage_needed_body">Salvar no arquivo não conseguiu gravar as tags porque o NeonPlayer não tem acesso ao armazenamento. Ative Acesso ao armazenamento em Configurações, Biblioteca, e tente de novo.</string>
-    <string name="action_open_settings">Abrir configurações</string>
+    <string name="settings_keep_edits">Manter edições ao reescanear</string>
+    <string name="settings_keep_edits_hint">As edições ficam no NeonPlayer, não nos arquivos. Ativado, uma nova varredura as mantém; desativado, restaura as tags do arquivo.</string>
 </resources>

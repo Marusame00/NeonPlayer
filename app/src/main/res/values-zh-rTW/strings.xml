@@ -245,13 +245,6 @@
     <string name="backdrop_tint_art">專輯封面</string>
     <string name="backdrop_tint_hue">色相偏移</string>
     <string name="backdrop_hue_value">色相：%1$d°</string>
-    <string name="action_save_to_file">儲存到檔案</string>
-    <string name="edit_save_modes">儲存只會把變更留在 NeonPlayer 內，重新掃描會將其還原。儲存到檔案會將其寫入音訊檔案。</string>
-    <string name="toast_tags_saved_file">標籤已寫入檔案</string>
-    <string name="toast_tags_file_unsupported">無法寫入此檔案</string>
-    <string name="settings_storage_access">儲存空間存取權</string>
-    <string name="settings_storage_access_hint">允許「儲存至檔案」將標籤寫入你的音訊檔案。沒有此權限，修改只保留在 NeonPlayer 中。</string>
-    <string name="dialog_storage_needed_title">需要儲存空間存取權</string>
-    <string name="dialog_storage_needed_body">「儲存至檔案」無法寫入標籤，因為 NeonPlayer 沒有儲存空間存取權。請在設定、媒體庫中開啟儲存空間存取權，然後再試一次。</string>
-    <string name="action_open_settings">開啟設定</string>
+    <string name="settings_keep_edits">重新掃描時保留標籤修改</string>
+    <string name="settings_keep_edits_hint">修改保存在 NeonPlayer 中，而不是音訊檔案裡。開啟後重新掃描會保留修改，關閉則還原檔案本身的標籤。</string>
 </resources>

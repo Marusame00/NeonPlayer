@@ -245,13 +245,6 @@
     <string name="backdrop_tint_art">Albüm kapağı</string>
     <string name="backdrop_tint_hue">Ton kaydırma</string>
     <string name="backdrop_hue_value">Ton: %1$d°</string>
-    <string name="action_save_to_file">Dosyaya kaydet</string>
-    <string name="edit_save_modes">Kaydet değişiklikleri yalnızca NeonPlayer içinde tutar ve yeniden tarama bunları geri alır. Dosyaya kaydet bunları ses dosyasına yazar.</string>
-    <string name="toast_tags_saved_file">Etiketler dosyaya yazıldı</string>
-    <string name="toast_tags_file_unsupported">Bu dosyaya yazılamıyor</string>
-    <string name="settings_storage_access">Depolama erişimi</string>
-    <string name="settings_storage_access_hint">Dosyaya kaydet seçeneğinin etiketleri ses dosyalarınıza yazmasını sağlar. Bu olmadan değişiklikler NeonPlayer içinde kalır.</string>
-    <string name="dialog_storage_needed_title">Depolama erişimi gerekli</string>
-    <string name="dialog_storage_needed_body">Dosyaya kaydet, NeonPlayer depolama erişimi olmadığı için etiketleri yazamadı. Ayarlar, Kitaplık bölümünde Depolama erişimini açıp tekrar deneyin.</string>
-    <string name="action_open_settings">Ayarları aç</string>
+    <string name="settings_keep_edits">Yeniden taramada düzenlemeleri koru</string>
+    <string name="settings_keep_edits_hint">Düzenlemeler dosyalarda değil NeonPlayer içinde tutulur. Açıkken yeniden tarama bunları korur, kapalıyken dosyanın etiketlerini geri yükler.</string>
 </resources>

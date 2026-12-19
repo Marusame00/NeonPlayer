@@ -4,7 +4,7 @@ Version codes are what Google Play tracks. `versionName` stays `1.0.0` for all o
 
 ## versionCode 15 — build 15 (in progress, not released)
 
-- **Storage access toggle.** Settings, Library has a Storage access switch that opens the system All files access page, with a hint explaining that Save to file needs it. A failed save now raises a "Storage access needed" dialog with an Open settings button instead of a bare toast.
+- **Keep tag edits on rescan.** Settings, Library has a switch (on by default) that decides whether a rescan keeps in-app tag edits or restores the tags from the file. See `docs/tag-edits.md` for how saving works.
 - **Sliders detach on a vertical drag.** `NeonSlider` waits for touch slop before committing. If the gesture turns vertical first, the slider reverts to the value it had when the finger went down and stops consuming, so the panel scrolls instead. A horizontal drag still moves the slider normally. This applies to every slider in the app, since they all use `NeonSlider`.
 - **Scroll grab strip.** A full-height strip sits in the gutter between the two settings columns, drawn as a primary-to-secondary gradient bar with a three-dot grip. Dragging it scrolls both columns together, so scrolling never lands on a slider. The earlier per-slider deadzone was removed.
 - **Whole UI fades while dragging the backdrop hue.** The settings panel, library and player all fade to 10% opacity while the backdrop hue slider is held and return on release, so the scene is visible while the hue changes. The drag state is hoisted to `NeonPlayerApp` so the main content fades too.

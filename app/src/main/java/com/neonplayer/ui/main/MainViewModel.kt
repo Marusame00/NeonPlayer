@@ -3,8 +3,6 @@ package com.neonplayer.ui.main
 import android.app.Application
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
-import android.os.Environment
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.neonplayer.NeonApp
@@ -266,64 +264,6 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    private val _tagWriteConsent = MutableStateFlow<List<Uri>>(emptyList())
-    val tagWriteConsent: StateFlow<List<Uri>> = _tagWriteConsent.asStateFlow()
-    private val _tagWriteBlocked = MutableStateFlow(false)
-    val tagWriteBlocked: StateFlow<Boolean> = _tagWriteBlocked.asStateFlow()
-
-    fun dismissTagWriteBlocked() {
-        _tagWriteBlocked.value = false
-    }
-
-    private fun hasAllFilesAccess(): Boolean =
-        Build.VERSION.SDK_INT < Build.VERSION_CODES.R || Environment.isExternalStorageManager()
-    private var pendingFileWrite: (() -> Unit)? = null
-
-    fun saveTagsToFile(
-        id: Long,
-        title: String,
-        artist: String,
-        album: String,
-        albumArtist: String,
-        trackNumber: Int,
-        discNumber: Int,
-        year: Int,
-    ) {
-        scope.launch {
-            val result = libraryRepository.writeTagsToFile(
-                id, title, artist, album, albumArtist, trackNumber, discNumber, year,
-            )
-            when (result) {
-                TagWriteResult.Success -> {
-                    libraryRepository.updateMetadata(
-                        id, title, artist, album, albumArtist, trackNumber, discNumber, year,
-                    )
-                    _messages.tryEmit(str(R.string.toast_tags_saved_file))
-                }
-                is TagWriteResult.NeedsConsent -> {
-                    pendingFileWrite = {
-                        saveTagsToFile(id, title, artist, album, albumArtist, trackNumber, discNumber, year)
-                    }
-                    _tagWriteConsent.value = result.uris
-                }
-                TagWriteResult.Unsupported -> {
-                    if (hasAllFilesAccess()) {
-                        _messages.tryEmit(str(R.string.toast_tags_file_unsupported))
-                    } else {
-                        _tagWriteBlocked.value = true
-                    }
-                }
-            }
-        }
-    }
-
-    fun onTagWriteConsent(granted: Boolean) {
-        _tagWriteConsent.value = emptyList()
-        val retry = pendingFileWrite
-        pendingFileWrite = null
-        if (granted) retry?.invoke()
-    }
-
     fun removeTracks(ids: List<Long>) {
         if (ids.isEmpty()) return
         scope.launch {
@@ -353,7 +293,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun rescan() {
-        libraryRepository.rescan()
+        libraryRepository.rescan(keepEdits = settings.value.keepTagEditsOnRescan)
     }
 
     fun setVolume(value: Float) {

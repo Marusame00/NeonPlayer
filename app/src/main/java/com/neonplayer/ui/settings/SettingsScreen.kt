@@ -1,10 +1,5 @@
 package com.neonplayer.ui.settings
 
-import android.content.Intent
-import android.net.Uri
-import android.os.Build
-import android.os.Environment
-import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
@@ -181,6 +176,7 @@ fun SettingsScreen(
                                 PlaybackSection(vm, settings)
                                 LibrarySection(
                                     vm = vm,
+                                    settings = settings,
                                     scanState = scanState,
                                     onAddFolder = { folderLauncher.launch(null) },
                                 )
@@ -203,6 +199,7 @@ fun SettingsScreen(
                             DisplaySection(vm, settings)
                             LibrarySection(
                                 vm = vm,
+                                settings = settings,
                                 scanState = scanState,
                                 onAddFolder = { folderLauncher.launch(null) },
                             )
@@ -758,6 +755,7 @@ private fun DisplaySection(vm: MainViewModel, settings: AppSettings) {
 @Composable
 private fun LibrarySection(
     vm: MainViewModel,
+    settings: AppSettings,
     scanState: ScanState,
     onAddFolder: () -> Unit,
 ) {
@@ -781,26 +779,14 @@ private fun LibrarySection(
         Spacer(Modifier.height(6.dp))
         ScanStatusText(scanState = scanState)
         Spacer(Modifier.height(10.dp))
-        val context = LocalContext.current
-        var storageGranted by remember {
-            mutableStateOf(
-                Build.VERSION.SDK_INT < Build.VERSION_CODES.R ||
-                    Environment.isExternalStorageManager(),
-            )
-        }
         SettingRow(
-            title = stringResource(R.string.settings_storage_access),
-            subtitle = stringResource(R.string.settings_storage_access_hint),
+            title = stringResource(R.string.settings_keep_edits),
+            subtitle = stringResource(R.string.settings_keep_edits_hint),
             trailing = {
                 NeonSwitch(
-                    checked = storageGranted,
-                    onCheckedChange = {
-                        val intent = Intent(
-                            Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
-                            Uri.parse("package:${context.packageName}"),
-                        )
-                        runCatching { context.startActivity(intent) }
-                        storageGranted = Environment.isExternalStorageManager()
+                    checked = settings.keepTagEditsOnRescan,
+                    onCheckedChange = { value ->
+                        vm.updateSettings { it.copy(keepTagEditsOnRescan = value) }
                     },
                 )
             },

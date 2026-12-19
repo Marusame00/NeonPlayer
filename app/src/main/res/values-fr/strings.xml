@@ -245,13 +245,6 @@
     <string name="backdrop_tint_art">Pochette</string>
     <string name="backdrop_tint_hue">Décalage de teinte</string>
     <string name="backdrop_hue_value">Teinte : %1$d°</string>
-    <string name="action_save_to_file">Enregistrer dans le fichier</string>
-    <string name="edit_save_modes">Enregistrer garde les modifications dans NeonPlayer uniquement et une nouvelle analyse les annule. Enregistrer dans le fichier les écrit dans le fichier audio.</string>
-    <string name="toast_tags_saved_file">Étiquettes écrites dans le fichier</string>
-    <string name="toast_tags_file_unsupported">Impossible d\'écrire dans ce fichier</string>
-    <string name="settings_storage_access">Accès au stockage</string>
-    <string name="settings_storage_access_hint">Permet à Enregistrer dans le fichier d\'écrire les étiquettes dans vos fichiers audio. Sans cela, les modifications restent dans NeonPlayer.</string>
-    <string name="dialog_storage_needed_title">Accès au stockage requis</string>
-    <string name="dialog_storage_needed_body">Enregistrer dans le fichier n\'a pas pu écrire les étiquettes car NeonPlayer n\'a pas accès au stockage. Activez Accès au stockage dans Paramètres, Bibliothèque, puis réessayez.</string>
-    <string name="action_open_settings">Ouvrir les paramètres</string>
+    <string name="settings_keep_edits">Conserver les modifications au rescan</string>
+    <string name="settings_keep_edits_hint">Les modifications restent dans NeonPlayer, pas dans les fichiers. Activé, un rescan les garde ; désactivé, il restaure les étiquettes du fichier.</string>
 </resources>

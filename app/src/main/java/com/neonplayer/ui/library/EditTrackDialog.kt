@@ -34,7 +34,6 @@ fun EditTrackDialog(
     tracks: List<Track>,
     startIndex: Int,
     onSave: (id: Long, title: String, artist: String, album: String, albumArtist: String, trackNumber: Int, discNumber: Int, year: Int) -> Unit,
-    onSaveToFile: (id: Long, title: String, artist: String, album: String, albumArtist: String, trackNumber: Int, discNumber: Int, year: Int) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val palette = Neon.palette
@@ -108,20 +107,6 @@ fun EditTrackDialog(
             commit()
             onDismiss()
         },
-        secondaryAction = {
-            NeonTextButton(
-                text = stringResource(R.string.action_save_to_file),
-                onClick = {
-                    commit()
-                    val saved = rows[index]
-                    onSaveToFile(
-                        saved.id, saved.title, saved.artist, saved.album, saved.albumArtist,
-                        saved.trackNumber, saved.discNumber, saved.year,
-                    )
-                    onDismiss()
-                },
-            )
-        },
     ) {
         Spacer(Modifier.height(4.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -150,11 +135,6 @@ fun EditTrackDialog(
             color = palette.textMuted,
         )
         Spacer(Modifier.height(4.dp))
-        Text(
-            text = stringResource(R.string.edit_save_modes),
-            style = NeonType.BodySmall,
-            color = palette.textMuted,
-        )
     }
 }
 

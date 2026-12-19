@@ -257,13 +257,6 @@
     <string name="backdrop_tint_art">Okładka albumu</string>
     <string name="backdrop_tint_hue">Przesunięcie barwy</string>
     <string name="backdrop_hue_value">Barwa: %1$d°</string>
-    <string name="action_save_to_file">Zapisz do pliku</string>
-    <string name="edit_save_modes">Zapisz zachowuje zmiany tylko w NeonPlayer, a ponowne skanowanie je cofa. Zapisz do pliku zapisuje je w pliku audio.</string>
-    <string name="toast_tags_saved_file">Tagi zapisane w pliku</string>
-    <string name="toast_tags_file_unsupported">Nie można zapisać do tego pliku</string>
-    <string name="settings_storage_access">Dostęp do pamięci</string>
-    <string name="settings_storage_access_hint">Pozwala opcji Zapisz do pliku zapisywać tagi w plikach audio. Bez tego zmiany pozostają w NeonPlayer.</string>
-    <string name="dialog_storage_needed_title">Wymagany dostęp do pamięci</string>
-    <string name="dialog_storage_needed_body">Zapisz do pliku nie mogło zapisać tagów, ponieważ NeonPlayer nie ma dostępu do pamięci. Włącz Dostęp do pamięci w Ustawienia, Biblioteka, i spróbuj ponownie.</string>
-    <string name="action_open_settings">Otwórz ustawienia</string>
+    <string name="settings_keep_edits">Zachowaj zmiany przy ponownym skanowaniu</string>
+    <string name="settings_keep_edits_hint">Zmiany są w NeonPlayer, nie w plikach. Włączone — skanowanie je zachowa, wyłączone — przywróci tagi z pliku.</string>
 </resources>

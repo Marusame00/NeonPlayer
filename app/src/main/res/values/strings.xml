@@ -281,13 +281,6 @@
     <string name="backdrop_tint_art">Album art</string>
     <string name="backdrop_tint_hue">Hue shift</string>
     <string name="backdrop_hue_value">Hue: %1$d°</string>
-    <string name="action_save_to_file">Save to file</string>
-    <string name="edit_save_modes">Save keeps changes in NeonPlayer only and a rescan undoes them. Save to file writes them into the audio file.</string>
-    <string name="toast_tags_saved_file">Tags written to the file</string>
-    <string name="toast_tags_file_unsupported">This file can\'t be written to</string>
-    <string name="settings_storage_access">Storage access</string>
-    <string name="settings_storage_access_hint">Lets Save to file write tags into your audio files. Without it, tag edits stay inside NeonPlayer.</string>
-    <string name="dialog_storage_needed_title">Storage access needed</string>
-    <string name="dialog_storage_needed_body">Save to file could not write the tags because NeonPlayer does not have storage access. Turn on Storage access in Settings, Library, then try again.</string>
-    <string name="action_open_settings">Open settings</string>
+    <string name="settings_keep_edits">Keep tag edits on rescan</string>
+    <string name="settings_keep_edits_hint">Tag edits live in NeonPlayer, not in the audio files. With this on, a rescan keeps them; with it off, a rescan restores the tags from the file.</string>
 </resources>

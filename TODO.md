@@ -11,7 +11,7 @@ Deferred work. Nothing here is in progress; pick items up when there is a reason
 ## Written in versionCode 15 (built, NOT yet verified on the Pixel 6)
 
 - [ ] Scroll grab strip between the two settings columns
-- [ ] **Save to file is blocked by MediaProvider.** Added a Storage access toggle (Settings, Library) that opens the All files access page, plus a "Storage access needed" dialog on failure. Verified on the Pixel 6 (2026-12-18): with `MANAGE_EXTERNAL_STORAGE` granted (`Uid mode: allow`), `contentResolver.update` still logs `MediaProvider: Ignoring mutation of title/artist/album/track from com.neonplayer` and MediaStore keeps the old value. The permission alone does not unlock metadata columns. Next step is a SAF folder grant or writing tags directly to the file bytes.
+- [x] **Keep tag edits on rescan.** Settings, Library switch, on by default, gating the `old.edited` branch in `LibraryRepository.rescan`. Verified on the Pixel 6 (2026-12-18): toggles off and back on, and the value survives an app restart. Save to file, the storage permission and the blocked-save dialog were removed; `docs/tag-edits.md` explains how saving works.
 - [x] Sliders revert and release the gesture when the drag turns vertical (all NeonSlider call sites: hue, dim, sensitivity, EQ bands, now-playing)
 - [ ] Whole UI fades while dragging the backdrop hue
 - [ ] Fireflies loop without jumping
