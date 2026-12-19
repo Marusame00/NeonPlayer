@@ -25,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.neonplayer.ui.backdrop.Backdrop
 import com.neonplayer.ui.eq.EqualizerScreen
@@ -51,6 +52,7 @@ fun NeonPlayerApp(
     val fadeMs = if (reduceMotion) 150 else 500
 
     var lastOverlay by remember { mutableStateOf(Overlay.SETTINGS) }
+    var huePreview by remember { mutableStateOf(false) }
     val stateHolder = rememberSaveableStateHolder()
     LaunchedEffect(overlay) {
         if (overlay != Overlay.NONE) lastOverlay = overlay
@@ -98,6 +100,7 @@ fun NeonPlayerApp(
                     BoxWithConstraints(
                         modifier = Modifier
                             .fillMaxSize()
+                            .alpha(if (huePreview) 0.10f else 1f)
                             .windowInsetsPadding(WindowInsets.safeDrawing),
                     ) {
                         val landscape = windowSizeClass.widthSizeClass != WindowWidthSizeClass.Compact ||
@@ -125,7 +128,12 @@ fun NeonPlayerApp(
             exit = fadeOut(tween(180)) + slideOutVertically(tween(180)) { it / 24 },
         ) {
             when (if (overlay == Overlay.NONE) lastOverlay else overlay) {
-                Overlay.SETTINGS -> SettingsScreen(vm = vm, onClose = vm::closeOverlay)
+                Overlay.SETTINGS -> SettingsScreen(
+                    vm = vm,
+                    onClose = vm::closeOverlay,
+                    huePreview = huePreview,
+                    onHueDrag = { huePreview = it },
+                )
                 Overlay.EQUALIZER -> EqualizerScreen(vm = vm, onClose = vm::closeOverlay)
                 Overlay.BACKDROPS -> BackdropPickerScreen(vm = vm, onClose = vm::closeOverlay)
                 Overlay.NONE -> Box(Modifier.fillMaxSize())

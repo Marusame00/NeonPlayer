@@ -105,17 +105,27 @@ fun NeonSlider(
         val radius = if (dragging) r * 1.15f else r
         if (deadZone > 0.dp) {
             val bandW = deadZone.toPx() * 0.72f
+            val bandTop = 2.dp.toPx()
+            val bandH = size.height - bandTop * 2f
+            val bandLeft = size.width / 2f - bandW / 2f
             drawRoundRect(
-                color = palette.textMuted.copy(alpha = 0.07f),
-                topLeft = Offset(size.width / 2f - bandW / 2f, 0f),
-                size = Size(bandW, size.height),
+                color = palette.textMuted.copy(alpha = 0.10f),
+                topLeft = Offset(bandLeft, bandTop),
+                size = Size(bandW, bandH),
                 cornerRadius = CornerRadius(bandW / 2f, bandW / 2f),
             )
-            val gripR = 1.4.dp.toPx()
-            val gap = 4.dp.toPx()
+            drawRoundRect(
+                color = palette.textMuted.copy(alpha = 0.30f),
+                topLeft = Offset(bandLeft, bandTop),
+                size = Size(bandW, bandH),
+                cornerRadius = CornerRadius(bandW / 2f, bandW / 2f),
+                style = Stroke(1.dp.toPx()),
+            )
+            val gripR = 1.5.dp.toPx()
+            val gap = 4.5.dp.toPx()
             for (k in -1..1) {
                 drawCircle(
-                    color = palette.textMuted.copy(alpha = 0.45f),
+                    color = palette.textMuted.copy(alpha = 0.80f),
                     radius = gripR,
                     center = Offset(size.width / 2f, cy + k * gap),
                 )

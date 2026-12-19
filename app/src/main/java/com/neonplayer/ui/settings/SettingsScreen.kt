@@ -83,6 +83,8 @@ import com.neonplayer.ui.theme.NeonType
 fun SettingsScreen(
     vm: MainViewModel,
     onClose: () -> Unit,
+    huePreview: Boolean = false,
+    onHueDrag: (Boolean) -> Unit = {},
 ) {
     val palette = Neon.palette
     val settings by vm.settings.collectAsStateWithLifecycle()
@@ -90,7 +92,6 @@ fun SettingsScreen(
     val folderLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocumentTree(),
     ) { uri -> if (uri != null) vm.importFolder(uri) }
-    var huePreview by remember { mutableStateOf(false) }
     val panelAlpha by animateFloatAsState(
         targetValue = if (huePreview) 0.10f else 1f,
         animationSpec = tween(220),
@@ -138,7 +139,7 @@ fun SettingsScreen(
                                 verticalArrangement = Arrangement.spacedBy(10.dp),
                             ) {
                                 AppearanceSection(vm, settings)
-                                BackdropSection(vm, settings, onHueDrag = { huePreview = it })
+                                BackdropSection(vm, settings, onHueDrag = onHueDrag)
                                 VisualizerSection(vm, settings)
                                 DisplaySection(vm, settings)
                             }
@@ -167,7 +168,7 @@ fun SettingsScreen(
                             verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
                             AppearanceSection(vm, settings)
-                            BackdropSection(vm, settings, onHueDrag = { huePreview = it })
+                            BackdropSection(vm, settings, onHueDrag = onHueDrag)
                             VisualizerSection(vm, settings)
                             StageSection(vm, settings)
                             PlaybackSection(vm, settings)

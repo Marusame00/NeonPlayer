@@ -4,8 +4,8 @@ Version codes are what Google Play tracks. `versionName` stays `1.0.0` for all o
 
 ## versionCode 15 — build 15 (in progress, not released)
 
-- **Slider deadzone.** `NeonSlider` takes a `deadZone` width and ignores touches inside a centred band, so a vertical drag there scrolls the panel instead of changing the value. The band is drawn as a faint rounded strip with a three-dot grip. The hue sliders use a 72dp deadzone.
-- **Settings fade while dragging the backdrop hue.** The settings panel fades to 10% opacity while the backdrop hue slider is held and returns on release, so the scene is visible while the hue changes.
+- **Slider deadzone.** `NeonSlider` takes a `deadZone` width and ignores touches inside a centred band, so a vertical drag there scrolls the panel instead of changing the value. The band is drawn as a bordered pill with a three-dot grip so it reads as a drag handle. The hue sliders use a 72dp deadzone.
+- **Whole UI fades while dragging the backdrop hue.** The settings panel, library and player all fade to 10% opacity while the backdrop hue slider is held and return on release, so the scene is visible while the hue changes. The drag state is hoisted to `NeonPlayerApp` so the main content fades too.
 - **Fireflies no longer jump.** Their phase multipliers were 0.8 and 1.2, which did not line up when the animation wrapped from 1 back to 0. They are now 1 and 2, so the motion is continuous across the loop.
 - Built, not yet checked on a device.
 
