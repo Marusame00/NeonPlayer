@@ -8,7 +8,7 @@ Deferred work. Nothing here is in progress; pick items up when there is a reason
 
 ## Written in versionCode 15 (built, NOT yet verified on the Pixel 6)
 
-- [ ] Slider deadzone so scrolling over a hue slider does not change it
+- [ ] Scroll grab strip between the two settings columns
 - [ ] Whole UI fades while dragging the backdrop hue
 - [ ] Fireflies loop without jumping
 

@@ -73,7 +73,6 @@ fun BackdropTintControls(
                 onValueChangeFinished = { onHueDrag(false) },
                 valueRange = 0f..360f,
                 color = Color.hsv(settings.backdropHue.toFloat() % 360f, 0.85f, 1f),
-                deadZone = 72.dp,
             )
         }
     }

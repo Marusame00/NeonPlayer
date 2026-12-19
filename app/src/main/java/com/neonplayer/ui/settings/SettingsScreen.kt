@@ -6,7 +6,19 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.width
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
@@ -127,6 +139,9 @@ fun SettingsScreen(
                 Spacer(Modifier.height(8.dp))
                 BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
                     val landscape = maxWidth > maxHeight
+                    val leftScroll = rememberScrollState()
+                    val rightScroll = rememberScrollState()
+                    val scope = rememberCoroutineScope()
                     if (landscape) {
                         Row(
                             modifier = Modifier.fillMaxSize(),
@@ -135,7 +150,7 @@ fun SettingsScreen(
                             Column(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .verticalScroll(rememberScrollState()),
+                                    .verticalScroll(leftScroll),
                                 verticalArrangement = Arrangement.spacedBy(10.dp),
                             ) {
                                 AppearanceSection(vm, settings)
@@ -143,10 +158,18 @@ fun SettingsScreen(
                                 VisualizerSection(vm, settings)
                                 DisplaySection(vm, settings)
                             }
+                            ScrollGrabStrip(
+                                onDrag = { delta ->
+                                    scope.launch {
+                                        leftScroll.scrollBy(-delta)
+                                        rightScroll.scrollBy(-delta)
+                                    }
+                                },
+                            )
                             Column(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .verticalScroll(rememberScrollState()),
+                                    .verticalScroll(rightScroll),
                                 verticalArrangement = Arrangement.spacedBy(10.dp),
                             ) {
                                 StageSection(vm, settings)
@@ -224,7 +247,6 @@ private fun HueRow(
             color = color,
             thumbRadius = 11.dp,
             trackHeight = 8.dp,
-            deadZone = 72.dp,
         )
     }
 }
@@ -375,6 +397,59 @@ private fun AppearanceSection(vm: MainViewModel, settings: AppSettings) {
                 )
             },
         )
+    }
+}
+
+@Composable
+private fun ScrollGrabStrip(onDrag: (Float) -> Unit) {
+    val palette = Neon.palette
+    var active by remember { mutableStateOf(false) }
+    val glow by animateFloatAsState(if (active) 1f else 0.6f, tween(160), label = "grabGlow")
+    Canvas(
+        modifier = Modifier
+            .fillMaxHeight()
+            .width(16.dp)
+            .pointerInput(Unit) {
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false)
+                    active = true
+                    down.consume()
+                    var last = down.position.y
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                        if (!change.pressed) break
+                        val dy = change.position.y - last
+                        last = change.position.y
+                        if (dy != 0f) onDrag(dy)
+                        change.consume()
+                    }
+                    active = false
+                }
+            },
+    ) {
+        val barW = 5.dp.toPx()
+        val pad = 6.dp.toPx()
+        drawRoundRect(
+            brush = Brush.verticalGradient(
+                listOf(
+                    palette.primary.copy(alpha = 0.70f * glow),
+                    palette.secondary.copy(alpha = 0.70f * glow),
+                ),
+            ),
+            topLeft = Offset((size.width - barW) / 2f, pad),
+            size = Size(barW, (size.height - pad * 2f).coerceAtLeast(1f)),
+            cornerRadius = CornerRadius(barW / 2f, barW / 2f),
+        )
+        val gripR = 1.3.dp.toPx()
+        val gap = 4.dp.toPx()
+        for (k in -1..1) {
+            drawCircle(
+                color = palette.base0.copy(alpha = 0.9f),
+                radius = gripR,
+                center = Offset(size.width / 2f, size.height / 2f + k * gap),
+            )
+        }
     }
 }
 
