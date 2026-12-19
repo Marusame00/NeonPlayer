@@ -236,7 +236,7 @@
     <string name="edit_previous">Önceki şarkı</string>
     <string name="edit_next">Sonraki şarkı</string>
     <string name="edit_position">%1$d / %2$d</string>
-    <string name="edit_hint">Oklar veya klavyedeki Bitti, bu şarkıyı kaydedip sonrakine geçer. Değişiklikler NeonPlayer içinde tutulur; ses dosyasının kendisi değiştirilmez.</string>
+    <string name="edit_hint">Oklar veya klavyedeki Bitti bu parçayı kaydeder ve sonrakine geçer.</string>
     <string name="backdrop_scene_synthwave">Synthwave (canlı)</string>
     <string name="backdrop_scene_forest">Gizemli orman (canlı)</string>
     <string name="backdrop_badge_live">CANLI</string>
@@ -245,4 +245,8 @@
     <string name="backdrop_tint_art">Albüm kapağı</string>
     <string name="backdrop_tint_hue">Ton kaydırma</string>
     <string name="backdrop_hue_value">Ton: %1$d°</string>
+    <string name="action_save_to_file">Dosyaya kaydet</string>
+    <string name="edit_save_modes">Kaydet değişiklikleri yalnızca NeonPlayer içinde tutar ve yeniden tarama bunları geri alır. Dosyaya kaydet bunları ses dosyasına yazar.</string>
+    <string name="toast_tags_saved_file">Etiketler dosyaya yazıldı</string>
+    <string name="toast_tags_file_unsupported">Bu dosyaya yazılamıyor</string>
 </resources>

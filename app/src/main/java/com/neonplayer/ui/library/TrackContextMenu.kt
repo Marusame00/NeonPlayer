@@ -162,6 +162,7 @@ fun NeonDialog(
     dismissLabel: String = stringResource(R.string.action_cancel),
     confirmEnabled: Boolean = true,
     titleActions: (@Composable RowScope.() -> Unit)? = null,
+    secondaryAction: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val palette = Neon.palette
@@ -205,7 +206,13 @@ fun NeonDialog(
             )
         },
         dismissButton = {
-            NeonTextButton(text = dismissLabel, onClick = onDismiss)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                secondaryAction?.invoke()
+                NeonTextButton(text = dismissLabel, onClick = onDismiss)
+            }
         },
     )
 }

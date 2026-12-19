@@ -236,7 +236,7 @@
     <string name="edit_previous">이전 곡</string>
     <string name="edit_next">다음 곡</string>
     <string name="edit_position">%1$d / %2$d</string>
-    <string name="edit_hint">화살표 또는 키보드의 완료를 누르면 이 곡을 저장하고 다음 곡으로 이동합니다. 변경 내용은 NeonPlayer에만 저장되며 오디오 파일은 수정되지 않습니다.</string>
+    <string name="edit_hint">화살표 또는 키보드의 완료로 이 곡을 저장하고 다음 곡으로 이동합니다.</string>
     <string name="backdrop_scene_synthwave">신스웨이브 (라이브)</string>
     <string name="backdrop_scene_forest">신비한 숲 (라이브)</string>
     <string name="backdrop_badge_live">라이브</string>
@@ -245,4 +245,8 @@
     <string name="backdrop_tint_art">앨범 아트</string>
     <string name="backdrop_tint_hue">색조 이동</string>
     <string name="backdrop_hue_value">색조: %1$d°</string>
+    <string name="action_save_to_file">파일에 저장</string>
+    <string name="edit_save_modes">저장은 변경 사항을 NeonPlayer 안에만 보관하며 다시 검색하면 되돌아갑니다. 파일에 저장은 오디오 파일에 기록합니다.</string>
+    <string name="toast_tags_saved_file">태그를 파일에 기록했습니다</string>
+    <string name="toast_tags_file_unsupported">이 파일에는 쓸 수 없습니다</string>
 </resources>

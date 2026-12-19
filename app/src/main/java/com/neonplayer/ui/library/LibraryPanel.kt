@@ -1,6 +1,9 @@
 package com.neonplayer.ui.library
 
+import android.app.Activity
+import android.provider.MediaStore
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
@@ -33,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.neonplayer.R
@@ -64,6 +68,16 @@ fun LibraryPanel(
 ) {
     val palette = Neon.palette
     val context = LocalContext.current
+    val writeConsent by vm.tagWriteConsent.collectAsStateWithLifecycle()
+    val writeConsentLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult(),
+    ) { result -> vm.onTagWriteConsent(result.resultCode == Activity.RESULT_OK) }
+    LaunchedEffect(writeConsent) {
+        if (writeConsent.isNotEmpty()) {
+            val request = MediaStore.createWriteRequest(context.contentResolver, writeConsent)
+            writeConsentLauncher.launch(IntentSenderRequest.Builder(request.intentSender).build())
+        }
+    }
     val reduceMotion = Neon.style.reduceMotion
     val tab by vm.tab.collectAsStateWithLifecycle()
     val sort by vm.sort.collectAsStateWithLifecycle()
@@ -332,6 +346,7 @@ fun LibraryPanel(
             tracks = editing.first,
             startIndex = editing.second,
             onSave = vm::updateMetadata,
+            onSaveToFile = vm::saveTagsToFile,
             onDismiss = { editTarget.value = null },
         )
     }

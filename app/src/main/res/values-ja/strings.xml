@@ -236,7 +236,7 @@
     <string name="edit_previous">前の曲</string>
     <string name="edit_next">次の曲</string>
     <string name="edit_position">%1$d / %2$d</string>
-    <string name="edit_hint">矢印、またはキーボードの完了を押すと、この曲を保存して次の曲へ移動します。変更は NeonPlayer 内に保存され、音声ファイル自体は変更されません。</string>
+    <string name="edit_hint">矢印、またはキーボードの完了でこの曲を保存し、次へ進みます。</string>
     <string name="backdrop_scene_synthwave">シンセウェーブ（ライブ）</string>
     <string name="backdrop_scene_forest">神秘の森（ライブ）</string>
     <string name="backdrop_badge_live">ライブ</string>
@@ -245,4 +245,8 @@
     <string name="backdrop_tint_art">アルバムアート</string>
     <string name="backdrop_tint_hue">色相シフト</string>
     <string name="backdrop_hue_value">色相: %1$d°</string>
+    <string name="action_save_to_file">ファイルに保存</string>
+    <string name="edit_save_modes">保存は変更をNeonPlayer内だけに保持し、再スキャンで元に戻ります。ファイルに保存は音声ファイルに書き込みます。</string>
+    <string name="toast_tags_saved_file">タグをファイルに書き込みました</string>
+    <string name="toast_tags_file_unsupported">このファイルには書き込めません</string>
 </resources>

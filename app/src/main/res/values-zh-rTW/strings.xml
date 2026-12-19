@@ -236,7 +236,7 @@
     <string name="edit_previous">上一首</string>
     <string name="edit_next">下一首</string>
     <string name="edit_position">第 %1$d 首，共 %2$d 首</string>
-    <string name="edit_hint">點擊箭頭或鍵盤上的「完成」會儲存目前歌曲並切換到下一首。變更僅儲存在 NeonPlayer 中，不會修改音訊檔案本身。</string>
+    <string name="edit_hint">箭頭或鍵盤上的完成會儲存這首歌曲並跳到下一首。</string>
     <string name="backdrop_scene_synthwave">合成波（動態）</string>
     <string name="backdrop_scene_forest">神秘森林（動態）</string>
     <string name="backdrop_badge_live">動態</string>
@@ -245,4 +245,8 @@
     <string name="backdrop_tint_art">專輯封面</string>
     <string name="backdrop_tint_hue">色相偏移</string>
     <string name="backdrop_hue_value">色相：%1$d°</string>
+    <string name="action_save_to_file">儲存到檔案</string>
+    <string name="edit_save_modes">儲存只會把變更留在 NeonPlayer 內，重新掃描會將其還原。儲存到檔案會將其寫入音訊檔案。</string>
+    <string name="toast_tags_saved_file">標籤已寫入檔案</string>
+    <string name="toast_tags_file_unsupported">無法寫入此檔案</string>
 </resources>

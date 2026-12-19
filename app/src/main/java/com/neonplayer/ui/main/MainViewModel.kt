@@ -6,6 +6,7 @@ import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.neonplayer.NeonApp
+import com.neonplayer.data.repo.TagWriteResult
 import com.neonplayer.domain.model.AlbumGroup
 import com.neonplayer.domain.model.AppSettings
 import com.neonplayer.domain.model.ArtistGroup
@@ -261,6 +262,49 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         scope.launch {
             libraryRepository.updateMetadata(id, title, artist, album, albumArtist, trackNumber, discNumber, year)
         }
+    }
+
+    private val _tagWriteConsent = MutableStateFlow<List<Uri>>(emptyList())
+    val tagWriteConsent: StateFlow<List<Uri>> = _tagWriteConsent.asStateFlow()
+    private var pendingFileWrite: (() -> Unit)? = null
+
+    fun saveTagsToFile(
+        id: Long,
+        title: String,
+        artist: String,
+        album: String,
+        albumArtist: String,
+        trackNumber: Int,
+        discNumber: Int,
+        year: Int,
+    ) {
+        scope.launch {
+            val result = libraryRepository.writeTagsToFile(
+                id, title, artist, album, albumArtist, trackNumber, discNumber, year,
+            )
+            when (result) {
+                TagWriteResult.Success -> {
+                    libraryRepository.updateMetadata(
+                        id, title, artist, album, albumArtist, trackNumber, discNumber, year,
+                    )
+                    _messages.tryEmit(str(R.string.toast_tags_saved_file))
+                }
+                is TagWriteResult.NeedsConsent -> {
+                    pendingFileWrite = {
+                        saveTagsToFile(id, title, artist, album, albumArtist, trackNumber, discNumber, year)
+                    }
+                    _tagWriteConsent.value = result.uris
+                }
+                TagWriteResult.Unsupported -> _messages.tryEmit(str(R.string.toast_tags_file_unsupported))
+            }
+        }
+    }
+
+    fun onTagWriteConsent(granted: Boolean) {
+        _tagWriteConsent.value = emptyList()
+        val retry = pendingFileWrite
+        pendingFileWrite = null
+        if (granted) retry?.invoke()
     }
 
     fun removeTracks(ids: List<Long>) {

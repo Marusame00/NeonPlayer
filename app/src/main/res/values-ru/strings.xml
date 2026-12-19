@@ -248,7 +248,7 @@
     <string name="edit_previous">Предыдущий трек</string>
     <string name="edit_next">Следующий трек</string>
     <string name="edit_position">%1$d из %2$d</string>
-    <string name="edit_hint">Стрелки или «Готово» на клавиатуре сохраняют этот трек и переходят к следующему. Изменения хранятся в NeonPlayer; сам аудиофайл не изменяется.</string>
+    <string name="edit_hint">Стрелки или Готово на клавиатуре сохраняют этот трек и переходят к следующему.</string>
     <string name="backdrop_scene_synthwave">Синтвейв (живой)</string>
     <string name="backdrop_scene_forest">Мистический лес (живой)</string>
     <string name="backdrop_badge_live">LIVE</string>
@@ -257,4 +257,8 @@
     <string name="backdrop_tint_art">Обложка альбома</string>
     <string name="backdrop_tint_hue">Сдвиг оттенка</string>
     <string name="backdrop_hue_value">Оттенок: %1$d°</string>
+    <string name="action_save_to_file">Сохранить в файл</string>
+    <string name="edit_save_modes">Сохранить оставляет изменения только в NeonPlayer, и повторное сканирование их отменит. Сохранить в файл записывает их в аудиофайл.</string>
+    <string name="toast_tags_saved_file">Теги записаны в файл</string>
+    <string name="toast_tags_file_unsupported">В этот файл нельзя записать</string>
 </resources>

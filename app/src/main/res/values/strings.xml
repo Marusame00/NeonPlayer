@@ -272,7 +272,7 @@
     <string name="edit_previous">Previous song</string>
     <string name="edit_next">Next song</string>
     <string name="edit_position">%1$d of %2$d</string>
-    <string name="edit_hint">The arrows, or Done on the keyboard, save this song and move to the next one. Changes are kept in NeonPlayer; the audio file itself is not modified.</string>
+    <string name="edit_hint">The arrows, or Done on the keyboard, save this song and move to the next one.</string>
     <string name="backdrop_scene_synthwave">Synthwave (live)</string>
     <string name="backdrop_scene_forest">Mystic forest (live)</string>
     <string name="backdrop_badge_live">LIVE</string>
@@ -281,4 +281,8 @@
     <string name="backdrop_tint_art">Album art</string>
     <string name="backdrop_tint_hue">Hue shift</string>
     <string name="backdrop_hue_value">Hue: %1$d°</string>
+    <string name="action_save_to_file">Save to file</string>
+    <string name="edit_save_modes">Save keeps changes in NeonPlayer only and a rescan undoes them. Save to file writes them into the audio file.</string>
+    <string name="toast_tags_saved_file">Tags written to the file</string>
+    <string name="toast_tags_file_unsupported">This file can\'t be written to</string>
 </resources>

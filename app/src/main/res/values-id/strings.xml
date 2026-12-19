@@ -236,7 +236,7 @@
     <string name="edit_previous">Lagu sebelumnya</string>
     <string name="edit_next">Lagu berikutnya</string>
     <string name="edit_position">%1$d dari %2$d</string>
-    <string name="edit_hint">Panah, atau Selesai di keyboard, menyimpan lagu ini lalu pindah ke lagu berikutnya. Perubahan disimpan di NeonPlayer; file audio tidak diubah.</string>
+    <string name="edit_hint">Panah, atau Selesai di keyboard, menyimpan lagu ini dan pindah ke berikutnya.</string>
     <string name="backdrop_scene_synthwave">Synthwave (live)</string>
     <string name="backdrop_scene_forest">Hutan mistis (live)</string>
     <string name="backdrop_badge_live">LIVE</string>
@@ -245,4 +245,8 @@
     <string name="backdrop_tint_art">Sampul album</string>
     <string name="backdrop_tint_hue">Pergeseran rona</string>
     <string name="backdrop_hue_value">Rona: %1$d°</string>
+    <string name="action_save_to_file">Simpan ke berkas</string>
+    <string name="edit_save_modes">Simpan menyimpan perubahan hanya di NeonPlayer dan pemindaian ulang membatalkannya. Simpan ke berkas menuliskannya ke berkas audio.</string>
+    <string name="toast_tags_saved_file">Tag ditulis ke berkas</string>
+    <string name="toast_tags_file_unsupported">Berkas ini tidak dapat ditulis</string>
 </resources>

@@ -236,7 +236,7 @@
     <string name="edit_previous">Canción anterior</string>
     <string name="edit_next">Canción siguiente</string>
     <string name="edit_position">%1$d de %2$d</string>
-    <string name="edit_hint">Las flechas, o Listo en el teclado, guardan esta canción y pasan a la siguiente. Los cambios se quedan en NeonPlayer; el archivo de audio no se modifica.</string>
+    <string name="edit_hint">Las flechas, o Listo en el teclado, guardan esta canción y pasan a la siguiente.</string>
     <string name="backdrop_scene_synthwave">Synthwave (en vivo)</string>
     <string name="backdrop_scene_forest">Bosque místico (en vivo)</string>
     <string name="backdrop_badge_live">EN VIVO</string>
@@ -245,4 +245,8 @@
     <string name="backdrop_tint_art">Portada del álbum</string>
     <string name="backdrop_tint_hue">Cambio de tono</string>
     <string name="backdrop_hue_value">Tono: %1$d°</string>
+    <string name="action_save_to_file">Guardar en archivo</string>
+    <string name="edit_save_modes">Guardar mantiene los cambios solo en NeonPlayer y un reanálisis los deshace. Guardar en archivo los escribe en el archivo de audio.</string>
+    <string name="toast_tags_saved_file">Etiquetas escritas en el archivo</string>
+    <string name="toast_tags_file_unsupported">No se puede escribir en este archivo</string>
 </resources>

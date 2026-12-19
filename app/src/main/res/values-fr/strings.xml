@@ -236,7 +236,7 @@
     <string name="edit_previous">Titre précédent</string>
     <string name="edit_next">Titre suivant</string>
     <string name="edit_position">%1$d sur %2$d</string>
-    <string name="edit_hint">Les flèches, ou OK au clavier, enregistrent ce titre et passent au suivant. Les modifications restent dans NeonPlayer ; le fichier audio n\'est pas modifié.</string>
+    <string name="edit_hint">Les flèches, ou Terminé sur le clavier, enregistrent ce morceau et passent au suivant.</string>
     <string name="backdrop_scene_synthwave">Synthwave (animé)</string>
     <string name="backdrop_scene_forest">Forêt mystique (animée)</string>
     <string name="backdrop_badge_live">ANIMÉ</string>
@@ -245,4 +245,8 @@
     <string name="backdrop_tint_art">Pochette</string>
     <string name="backdrop_tint_hue">Décalage de teinte</string>
     <string name="backdrop_hue_value">Teinte : %1$d°</string>
+    <string name="action_save_to_file">Enregistrer dans le fichier</string>
+    <string name="edit_save_modes">Enregistrer garde les modifications dans NeonPlayer uniquement et une nouvelle analyse les annule. Enregistrer dans le fichier les écrit dans le fichier audio.</string>
+    <string name="toast_tags_saved_file">Étiquettes écrites dans le fichier</string>
+    <string name="toast_tags_file_unsupported">Impossible d\'écrire dans ce fichier</string>
 </resources>
