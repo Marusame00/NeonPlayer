@@ -249,4 +249,9 @@
     <string name="edit_save_modes">Guardar mantiene los cambios solo en NeonPlayer y un reanálisis los deshace. Guardar en archivo los escribe en el archivo de audio.</string>
     <string name="toast_tags_saved_file">Etiquetas escritas en el archivo</string>
     <string name="toast_tags_file_unsupported">No se puede escribir en este archivo</string>
+    <string name="settings_storage_access">Acceso al almacenamiento</string>
+    <string name="settings_storage_access_hint">Permite que Guardar en archivo escriba las etiquetas en tus archivos de audio. Sin esto, los cambios se quedan dentro de NeonPlayer.</string>
+    <string name="dialog_storage_needed_title">Se necesita acceso al almacenamiento</string>
+    <string name="dialog_storage_needed_body">Guardar en archivo no pudo escribir las etiquetas porque NeonPlayer no tiene acceso al almacenamiento. Activa Acceso al almacenamiento en Ajustes, Biblioteca, y vuelve a intentarlo.</string>
+    <string name="action_open_settings">Abrir ajustes</string>
 </resources>

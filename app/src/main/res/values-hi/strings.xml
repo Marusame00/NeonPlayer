@@ -249,4 +249,9 @@
     <string name="edit_save_modes">सहेजें बदलाव केवल NeonPlayer में रखता है और दोबारा स्कैन उन्हें हटा देता है। फ़ाइल में सहेजें उन्हें ऑडियो फ़ाइल में लिखता है।</string>
     <string name="toast_tags_saved_file">टैग फ़ाइल में लिखे गए</string>
     <string name="toast_tags_file_unsupported">इस फ़ाइल में नहीं लिखा जा सकता</string>
+    <string name="settings_storage_access">स्टोरेज एक्सेस</string>
+    <string name="settings_storage_access_hint">फ़ाइल में सहेजें को आपकी ऑडियो फ़ाइलों में टैग लिखने देता है। इसके बिना बदलाव NeonPlayer में ही रहते हैं।</string>
+    <string name="dialog_storage_needed_title">स्टोरेज एक्सेस आवश्यक है</string>
+    <string name="dialog_storage_needed_body">फ़ाइल में सहेजें टैग नहीं लिख सका क्योंकि NeonPlayer के पास स्टोरेज एक्सेस नहीं है। सेटिंग्स, लाइब्रेरी में स्टोरेज एक्सेस चालू करें और फिर से प्रयास करें।</string>
+    <string name="action_open_settings">सेटिंग्स खोलें</string>
 </resources>

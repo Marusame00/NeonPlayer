@@ -249,4 +249,9 @@
     <string name="edit_save_modes">Salva mantiene le modifiche solo in NeonPlayer e una nuova scansione le annulla. Salva nel file le scrive nel file audio.</string>
     <string name="toast_tags_saved_file">Tag scritti nel file</string>
     <string name="toast_tags_file_unsupported">Impossibile scrivere in questo file</string>
+    <string name="settings_storage_access">Accesso allo spazio di archiviazione</string>
+    <string name="settings_storage_access_hint">Consente a Salva nel file di scrivere i tag nei tuoi file audio. Senza, le modifiche restano in NeonPlayer.</string>
+    <string name="dialog_storage_needed_title">Accesso allo spazio necessario</string>
+    <string name="dialog_storage_needed_body">Salva nel file non ha potuto scrivere i tag perché NeonPlayer non ha accesso allo spazio di archiviazione. Attiva Accesso allo spazio di archiviazione in Impostazioni, Libreria, e riprova.</string>
+    <string name="action_open_settings">Apri impostazioni</string>
 </resources>

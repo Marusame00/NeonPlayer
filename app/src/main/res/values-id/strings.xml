@@ -249,4 +249,9 @@
     <string name="edit_save_modes">Simpan menyimpan perubahan hanya di NeonPlayer dan pemindaian ulang membatalkannya. Simpan ke berkas menuliskannya ke berkas audio.</string>
     <string name="toast_tags_saved_file">Tag ditulis ke berkas</string>
     <string name="toast_tags_file_unsupported">Berkas ini tidak dapat ditulis</string>
+    <string name="settings_storage_access">Akses penyimpanan</string>
+    <string name="settings_storage_access_hint">Memungkinkan Simpan ke file menulis tag ke file audio Anda. Tanpa ini, perubahan tetap di NeonPlayer.</string>
+    <string name="dialog_storage_needed_title">Akses penyimpanan diperlukan</string>
+    <string name="dialog_storage_needed_body">Simpan ke file tidak dapat menulis tag karena NeonPlayer tidak memiliki akses penyimpanan. Aktifkan Akses penyimpanan di Pengaturan, Pustaka, lalu coba lagi.</string>
+    <string name="action_open_settings">Buka pengaturan</string>
 </resources>

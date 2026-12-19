@@ -249,4 +249,9 @@
     <string name="edit_save_modes">Salvar mantém as alterações apenas no NeonPlayer e uma nova verificação as desfaz. Salvar no arquivo as grava no arquivo de áudio.</string>
     <string name="toast_tags_saved_file">Tags gravadas no arquivo</string>
     <string name="toast_tags_file_unsupported">Não é possível gravar neste arquivo</string>
+    <string name="settings_storage_access">Acesso ao armazenamento</string>
+    <string name="settings_storage_access_hint">Permite que Salvar no arquivo grave as tags nos seus arquivos de áudio. Sem isso, as edições ficam apenas no NeonPlayer.</string>
+    <string name="dialog_storage_needed_title">Acesso ao armazenamento necessário</string>
+    <string name="dialog_storage_needed_body">Salvar no arquivo não conseguiu gravar as tags porque o NeonPlayer não tem acesso ao armazenamento. Ative Acesso ao armazenamento em Configurações, Biblioteca, e tente de novo.</string>
+    <string name="action_open_settings">Abrir configurações</string>
 </resources>

@@ -1,7 +1,10 @@
 package com.neonplayer.ui.library
 
 import android.app.Activity
+import android.content.Intent
+import android.net.Uri
 import android.provider.MediaStore
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -79,6 +82,28 @@ fun LibraryPanel(
         }
     }
     val reduceMotion = Neon.style.reduceMotion
+    val tagWriteBlocked by vm.tagWriteBlocked.collectAsStateWithLifecycle()
+    if (tagWriteBlocked) {
+        NeonDialog(
+            title = stringResource(R.string.dialog_storage_needed_title),
+            onDismiss = vm::dismissTagWriteBlocked,
+            confirmLabel = stringResource(R.string.action_open_settings),
+            onConfirm = {
+                vm.dismissTagWriteBlocked()
+                val intent = Intent(
+                    Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+                    Uri.parse("package:${context.packageName}"),
+                )
+                runCatching { context.startActivity(intent) }
+            },
+        ) {
+            Text(
+                text = stringResource(R.string.dialog_storage_needed_body),
+                style = NeonType.BodySmall,
+                color = Neon.palette.textSecondary,
+            )
+        }
+    }
     val tab by vm.tab.collectAsStateWithLifecycle()
     val sort by vm.sort.collectAsStateWithLifecycle()
     val query by vm.query.collectAsStateWithLifecycle()

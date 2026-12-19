@@ -249,4 +249,9 @@
     <string name="edit_save_modes">Speichern behält Änderungen nur in NeonPlayer, ein erneutes Einlesen macht sie rückgängig. In Datei speichern schreibt sie in die Audiodatei.</string>
     <string name="toast_tags_saved_file">Tags in die Datei geschrieben</string>
     <string name="toast_tags_file_unsupported">Diese Datei kann nicht beschrieben werden</string>
+    <string name="settings_storage_access">Speicherzugriff</string>
+    <string name="settings_storage_access_hint">Erlaubt „In Datei speichern“, Tags in deine Audiodateien zu schreiben. Ohne diese Berechtigung bleiben Änderungen in NeonPlayer.</string>
+    <string name="dialog_storage_needed_title">Speicherzugriff erforderlich</string>
+    <string name="dialog_storage_needed_body">„In Datei speichern“ konnte die Tags nicht schreiben, weil NeonPlayer keinen Speicherzugriff hat. Aktiviere Speicherzugriff unter Einstellungen, Bibliothek, und versuche es erneut.</string>
+    <string name="action_open_settings">Einstellungen öffnen</string>
 </resources>

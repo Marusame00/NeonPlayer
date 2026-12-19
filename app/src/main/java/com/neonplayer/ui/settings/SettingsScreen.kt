@@ -1,5 +1,10 @@
 package com.neonplayer.ui.settings
 
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.os.Environment
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
@@ -775,6 +780,31 @@ private fun LibrarySection(
         }
         Spacer(Modifier.height(6.dp))
         ScanStatusText(scanState = scanState)
+        Spacer(Modifier.height(10.dp))
+        val context = LocalContext.current
+        var storageGranted by remember {
+            mutableStateOf(
+                Build.VERSION.SDK_INT < Build.VERSION_CODES.R ||
+                    Environment.isExternalStorageManager(),
+            )
+        }
+        SettingRow(
+            title = stringResource(R.string.settings_storage_access),
+            subtitle = stringResource(R.string.settings_storage_access_hint),
+            trailing = {
+                NeonSwitch(
+                    checked = storageGranted,
+                    onCheckedChange = {
+                        val intent = Intent(
+                            Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+                            Uri.parse("package:${context.packageName}"),
+                        )
+                        runCatching { context.startActivity(intent) }
+                        storageGranted = Environment.isExternalStorageManager()
+                    },
+                )
+            },
+        )
     }
 }
 

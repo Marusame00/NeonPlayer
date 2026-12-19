@@ -249,4 +249,9 @@
     <string name="edit_save_modes">保存只会把更改留在 NeonPlayer 内，重新扫描会将其撤销。保存到文件会将其写入音频文件。</string>
     <string name="toast_tags_saved_file">标签已写入文件</string>
     <string name="toast_tags_file_unsupported">无法写入此文件</string>
+    <string name="settings_storage_access">存储访问权限</string>
+    <string name="settings_storage_access_hint">允许“保存到文件”将标签写入你的音频文件。没有此权限，修改只保留在 NeonPlayer 中。</string>
+    <string name="dialog_storage_needed_title">需要存储访问权限</string>
+    <string name="dialog_storage_needed_body">“保存到文件”无法写入标签，因为 NeonPlayer 没有存储访问权限。请在设置、媒体库中开启存储访问权限，然后重试。</string>
+    <string name="action_open_settings">打开设置</string>
 </resources>

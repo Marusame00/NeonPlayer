@@ -261,4 +261,9 @@
     <string name="edit_save_modes">Сохранить оставляет изменения только в NeonPlayer, и повторное сканирование их отменит. Сохранить в файл записывает их в аудиофайл.</string>
     <string name="toast_tags_saved_file">Теги записаны в файл</string>
     <string name="toast_tags_file_unsupported">В этот файл нельзя записать</string>
+    <string name="settings_storage_access">Доступ к хранилищу</string>
+    <string name="settings_storage_access_hint">Позволяет «Сохранить в файл» записывать теги в ваши аудиофайлы. Без этого изменения остаются в NeonPlayer.</string>
+    <string name="dialog_storage_needed_title">Нужен доступ к хранилищу</string>
+    <string name="dialog_storage_needed_body">«Сохранить в файл» не удалось записать теги, так как у NeonPlayer нет доступа к хранилищу. Включите «Доступ к хранилищу» в Настройки, Библиотека, и повторите попытку.</string>
+    <string name="action_open_settings">Открыть настройки</string>
 </resources>

@@ -3,6 +3,8 @@ package com.neonplayer.ui.main
 import android.app.Application
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
+import android.os.Environment
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.neonplayer.NeonApp
@@ -266,6 +268,15 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     private val _tagWriteConsent = MutableStateFlow<List<Uri>>(emptyList())
     val tagWriteConsent: StateFlow<List<Uri>> = _tagWriteConsent.asStateFlow()
+    private val _tagWriteBlocked = MutableStateFlow(false)
+    val tagWriteBlocked: StateFlow<Boolean> = _tagWriteBlocked.asStateFlow()
+
+    fun dismissTagWriteBlocked() {
+        _tagWriteBlocked.value = false
+    }
+
+    private fun hasAllFilesAccess(): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.R || Environment.isExternalStorageManager()
     private var pendingFileWrite: (() -> Unit)? = null
 
     fun saveTagsToFile(
@@ -295,7 +306,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     }
                     _tagWriteConsent.value = result.uris
                 }
-                TagWriteResult.Unsupported -> _messages.tryEmit(str(R.string.toast_tags_file_unsupported))
+                TagWriteResult.Unsupported -> {
+                    if (hasAllFilesAccess()) {
+                        _messages.tryEmit(str(R.string.toast_tags_file_unsupported))
+                    } else {
+                        _tagWriteBlocked.value = true
+                    }
+                }
             }
         }
     }

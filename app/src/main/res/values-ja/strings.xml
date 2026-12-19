@@ -249,4 +249,9 @@
     <string name="edit_save_modes">保存は変更をNeonPlayer内だけに保持し、再スキャンで元に戻ります。ファイルに保存は音声ファイルに書き込みます。</string>
     <string name="toast_tags_saved_file">タグをファイルに書き込みました</string>
     <string name="toast_tags_file_unsupported">このファイルには書き込めません</string>
+    <string name="settings_storage_access">ストレージへのアクセス</string>
+    <string name="settings_storage_access_hint">「ファイルに保存」でタグを音声ファイルに書き込めるようにします。これがないと変更は NeonPlayer 内にとどまります。</string>
+    <string name="dialog_storage_needed_title">ストレージへのアクセスが必要です</string>
+    <string name="dialog_storage_needed_body">NeonPlayer にストレージへのアクセス権がないため、「ファイルに保存」でタグを書き込めませんでした。設定、ライブラリでストレージへのアクセスをオンにして、もう一度お試しください。</string>
+    <string name="action_open_settings">設定を開く</string>
 </resources>
