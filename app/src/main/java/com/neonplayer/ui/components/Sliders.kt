@@ -24,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,6 +61,7 @@ fun NeonSlider(
 ) {
     val palette = Neon.palette
     var dragging by remember { mutableStateOf(false) }
+    val currentValue by rememberUpdatedState(value)
     val span = (valueRange.endInclusive - valueRange.start).takeIf { it > 0f } ?: 1f
     val fraction = ((value - valueRange.start) / span).coerceIn(0f, 1f)
     Canvas(
@@ -70,24 +72,49 @@ fun NeonSlider(
                 if (!enabled) return@pointerInput
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
+                    val startValue = currentValue
                     val width = size.width.toFloat().coerceAtLeast(1f)
-                    dragging = true
-                    onValueChangeStart?.invoke()
+                    val slop = viewConfiguration.touchSlop
                     fun emit(x: Float) {
                         val f = (x / width).coerceIn(0f, 1f)
                         onValueChange(valueRange.start + f * span)
                     }
-                    emit(down.position.x)
-                    down.consume()
+                    var dx = 0f
+                    var dy = 0f
+                    var prev = down.position
+                    var engaged = false
+                    var aborted = false
                     while (true) {
                         val event = awaitPointerEvent()
                         val change = event.changes.firstOrNull { it.id == down.id } ?: break
                         if (!change.pressed) break
-                        emit(change.position.x)
-                        change.consume()
+                        dx += change.position.x - prev.x
+                        dy += change.position.y - prev.y
+                        prev = change.position
+                        if (!engaged) {
+                            if (abs(dy) > slop && abs(dy) > abs(dx)) {
+                                aborted = true
+                                break
+                            }
+                            if (abs(dx) > slop) {
+                                engaged = true
+                                dragging = true
+                                onValueChangeStart?.invoke()
+                                emit(down.position.x)
+                            }
+                        }
+                        if (engaged) {
+                            emit(change.position.x)
+                            change.consume()
+                        }
                     }
-                    dragging = false
-                    onValueChangeFinished?.invoke()
+                    if (aborted) {
+                        if (currentValue != startValue) onValueChange(startValue)
+                        dragging = false
+                    } else if (engaged) {
+                        dragging = false
+                        onValueChangeFinished?.invoke()
+                    }
                 }
             },
     ) {

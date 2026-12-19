@@ -4,6 +4,7 @@ Version codes are what Google Play tracks. `versionName` stays `1.0.0` for all o
 
 ## versionCode 15 — build 15 (in progress, not released)
 
+- **Sliders detach on a vertical drag.** `NeonSlider` waits for touch slop before committing. If the gesture turns vertical first, the slider reverts to the value it had when the finger went down and stops consuming, so the panel scrolls instead. A horizontal drag still moves the slider normally.
 - **Scroll grab strip.** A full-height strip sits in the gutter between the two settings columns, drawn as a primary-to-secondary gradient bar with a three-dot grip. Dragging it scrolls both columns together, so scrolling never lands on a slider. The earlier per-slider deadzone was removed.
 - **Whole UI fades while dragging the backdrop hue.** The settings panel, library and player all fade to 10% opacity while the backdrop hue slider is held and return on release, so the scene is visible while the hue changes. The drag state is hoisted to `NeonPlayerApp` so the main content fades too.
 - **Fireflies no longer jump.** Their phase multipliers were 0.8 and 1.2, which did not line up when the animation wrapped from 1 back to 0. They are now 1 and 2, so the motion is continuous across the loop.
